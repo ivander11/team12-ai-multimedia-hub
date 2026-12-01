@@ -1,1 +1,124 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 | Generative AI for Multimedia</title><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><div class="shell brand"><div><p class="eyebrow">TEAM 12 · ARTIFICIAL INTELLIGENCE FOR MULTIMEDIA</p><h1><a href="index.html">Learning Hub</a></h1></div><nav><a href="index.html">Home</a><a href="resources.html">Resources</a><a href="contributions.html">Contributions</a></nav></div></header><main class="shell"><div class="section-title"><p class="eyebrow">05 / GENERATION</p><h2>Generative AI for Multimedia</h2><p>Owner: <strong>[Your name · Student ID]</strong>. Explain how a trained model can create a new image, audio clip, or video instead of only assigning a label to existing media.</p></div><div class="content"><article><section><h3>Core explanation</h3><p class="placeholder">Draft in your own words: define generative AI; introduce text-conditioned generation; explain diffusion at a conceptual level; and contrast generation with classification or detection. Avoid claiming that a model “understands” its prompt unless a source supports the precise claim.</p></section><section><h3>Student-created concept diagram</h3><div class="diagram">Text prompt + optional reference → iterative denoising/generation → image or video output<br><small>Create an original diagram of this workflow. Credit sources that informed the diagram.</small></div></section><section><h3>Comparison or structured summary</h3><table><tr><th>Question</th><th>Recognition model</th><th>Generative model</th></tr><tr><td>Primary goal</td><td>Predict information about existing input</td><td>[Fill in]</td></tr><tr><td>Typical output</td><td>Label, box, mask, or transcript</td><td>[Fill in]</td></tr><tr><td>Evaluation concern</td><td>[Fill in]</td><td>[Fill in]</td></tr></table><p class="placeholder">Add sources directly under the finished table.</p></section><section><h3>Applications to investigate</h3><ol><li><strong>Creative previsualization or design:</strong> explain one documented workflow and its value.</li><li><strong>Media production or accessibility:</strong> explain a second documented workflow and its limitation.</li></ol></section><section><h3>Required annotated resources</h3><p class="placeholder">Add five entries. Each must state title, author/organization, type/year, working DOI or URL, concept supported, and why a learner should read it. Include at least one primary paper, technical report, or similarly authoritative source.</p></section><section><h3>Reflection and source use</h3><p class="placeholder">Write 100–150 words: what you learned, one limitation or misconception, and one verified claim with its source. Add a brief statement explaining any AI assistance used for outlining, language, or diagram planning and how you verified claims.</p></section></article><aside><h3>Contextual links to complete</h3><ul><li><a href="section-1.html">Section 1</a>: connect pretrained models, datasets, training, and inference to generative models.</li><li><a href="section-6.html">Section 6</a>: connect generation to evaluation, copyright, bias, safety, and deployment limits.</li></ul><h3>Your completion check</h3><ul class="checklist"><li>Original explanation</li><li>Original diagram</li><li>Sourced comparison</li><li>Two applications</li><li>Five annotations</li><li>Reflection and AI statement</li></ul></aside></div></main><footer><div class="shell">Team 12 · Section 5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative AI for Multimedia | Team 12</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell brand">
+      <div>
+        <p class="eyebrow">Introduction to Multimedia Communications</p>
+        <p class="brand-name"><a href="index.html">Team 12 Learning Hub</a></p>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resource library</a>
+        <a href="contributions.html">Contributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell docs-layout">
+    <aside class="chapter-rail" aria-label="Chapters">
+      <strong>Chapters</strong>
+      <ol>
+        <li><a href="section-1.html">Multimedia AI fundamentals</a></li>
+        <li><a href="section-2.html">Classification and detection</a></li>
+        <li><a href="section-3.html">Image segmentation</a></li>
+        <li><a href="section-4.html">Speech and audio</a></li>
+        <li><a href="section-5.html" aria-current="page">Generative AI</a></li>
+        <li><a href="section-6.html">Evaluation and limitations</a></li>
+      </ol>
+    </aside>
+
+    <aside class="article-outline" aria-label="In this article">
+      <strong>In this article</strong>
+      <ul>
+        <li><a href="#diffusion">Diffusion</a></li>
+        <li><a href="#compare">Recognition and generation</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#reflection">Learning reflection</a></li>
+        <li><a href="#references">Annotated references</a></li>
+        <li><a href="#source-use">AI and source use</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-article">
+      <header class="section-title">
+        <p class="eyebrow">Chapter 5</p>
+        <h1>Generative AI for Multimedia</h1>
+        <p>Author details pending · Review draft</p>
+      </header>
+
+      <p>A detector can locate a red bicycle in a photo. A generative model can create an image of a red bicycle in the rain from a written prompt. The first task predicts information about existing media. The second synthesizes media. Both use <a href="section-1.html">trained models at inference time</a>, but the kind of output changes what counts as success.</p>
+
+      <section aria-labelledby="diffusion">
+        <h2 id="diffusion">How diffusion generates media</h2>
+        <p>During training, a diffusion model learns to reverse the effects of adding noise to data. At generation time, sampling starts from random noise and repeatedly refines it with the trained model <a href="#ref-ddpm">[1]</a>. In text-conditioned generation, a text encoder represents the prompt numerically and the model uses that representation to guide sampling. Latent diffusion runs these steps in a compressed representation, then decodes the final latent into pixels <a href="#ref-latent">[2]</a>.</p>
+
+        <figure class="workflow-figure">
+          <ol class="workflow-steps">
+            <li><strong>1. Prepare inputs</strong> Encode “a red bicycle in the rain” and sample random latent noise.</li>
+            <li><strong>2. Refine the latent</strong> Repeat denoising steps guided by the encoded prompt.</li>
+            <li><strong>3. Decode</strong> Convert the refined latent into an image.</li>
+          </ol>
+          <figcaption>Simplified inference diagram drawn for this draft, based on Rombach et al. <a href="#ref-latent">[2]</a>.</figcaption>
+        </figure>
+
+        <p>Video adds a time dimension. The bicycle should stay recognizable as it moves, and adjacent frames should make sense together. Imagen Video is one example of a diffusion system that generates a base clip and then increases spatial resolution and frame rate with separate stages <a href="#ref-video">[3]</a>.</p>
+      </section>
+
+      <section aria-labelledby="compare">
+        <h2 id="compare">Recognition and generation</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Question</th><th scope="col">Object detection</th><th scope="col">Text-conditioned generation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What goes in?</th><td>An existing image</td><td>A text prompt and, in this diffusion example, random noise</td></tr>
+              <tr><th scope="row">What comes out?</th><td>Object labels and bounding boxes</td><td>An image or video synthesized from the inputs</td></tr>
+              <tr><th scope="row">What do we check?</th><td>Whether the labels and boxes match annotations</td><td>Whether the result follows the prompt and, for video, stays coherent over time</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Compare the detector in <a href="#ref-detection">[6]</a> and <a href="section-2.html">the object detection chapter</a> with the image and video methods in <a href="#ref-latent">[2]</a> and <a href="#ref-video">[3]</a>. See <a href="section-6.html">evaluation and limitations</a> for how to judge different outputs and report failures.</p>
+      </section>
+
+      <section aria-labelledby="applications">
+        <h2 id="applications">Applications</h2>
+        <p><strong>Photo editing.</strong> A designer using Photoshop Generative Fill can select part of a photograph and generate replacement content on a separate layer. That lets them try variations while preserving the original layer <a href="#ref-adobe">[4]</a>.</p>
+        <p><strong>Film previsualization.</strong> Runway documents a workflow in which filmmakers plan shots, generate short clips, and assemble them in an editor. Reviewing clips side by side helps catch a character’s appearance changing between shots <a href="#ref-runway">[5]</a>.</p>
+      </section>
+
+      <section aria-labelledby="reflection">
+        <h2 id="reflection">Learning reflection</h2>
+        <p class="review-note">Sample reflection for the author to revise after reading the sources.</p>
+        <p>The biggest distinction to carry forward is between generating a plausible image and determining whether an image contains a particular object. In the bicycle example, a recognizable bicycle can still miss the requested color or setting. That makes prompt alignment a separate check from visual quality. One claim to verify directly is that latent diffusion performs the diffusion process in a learned compressed representation, then uses a decoder to return to image space. Rombach et al. describe this split in their method section and show the conditioning path in Figure 3 <a href="#ref-latent">[2]</a>. For video, checking a single frame also misses errors that only become apparent as the clip plays.</p>
+      </section>
+
+      <section aria-labelledby="references">
+        <h2 id="references">Annotated references</h2>
+        <ol class="source-list">
+          <li id="ref-ddpm"><cite><a href="https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html">Denoising Diffusion Probabilistic Models</a></cite>. Ho, Jain, and Abbeel, NeurIPS paper (2020). Section 2 introduces forward noising and the learned reverse process.</li>
+          <li id="ref-latent"><cite><a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a></cite>. Rombach et al., CVPR paper (2022). Read Section 3 and Figure 3 to trace compression, conditioning, and decoding.</li>
+          <li id="ref-video"><cite><a href="https://arxiv.org/abs/2210.02303">Imagen Video: High Definition Video Generation with Diffusion Models</a></cite>. Ho et al., research preprint (2022). The system overview shows how spatial and temporal refinement build on a base clip.</li>
+          <li id="ref-adobe"><cite><a href="https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly">Dream bigger: Get started with Generative Fill, powered by Adobe Firefly Generative AI now in Photoshop</a></cite>. Adobe, product article (2023). Its examples show what a generated layer changes in an existing photo.</li>
+          <li id="ref-runway"><cite><a href="https://help.runwayml.com/hc/en-us/articles/26871350018835-How-to-create-longer-videos-and-films">How to create longer videos and films</a></cite>. Runway, workflow guide. Read its shot planning and editing advice to see how short generations fit into a production.</li>
+          <li id="ref-detection"><cite><a href="https://arxiv.org/abs/2005.12872">End-to-End Object Detection with Transformers</a></cite>. Carion et al., ECCV paper (2020). Read the architecture overview to see how DETR returns class and box predictions for an input image.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="source-use">
+        <h2 id="source-use">AI and source use</h2>
+        <p>Codex assisted with research, drafting, and the original workflow schematic. Research papers support the technical explanations, and vendor documentation supports the workflow examples. The author will review the sources, revise the reflection, and finalize the diagram before submission.</p>
+      </section>
+    </article>
+
+  </main>
+
+  <footer><div class="shell">Team 12 · Artificial Intelligence for Multimedia</div></footer>
+</body>
+</html>
