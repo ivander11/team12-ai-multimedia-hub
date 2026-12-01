@@ -2,6 +2,8 @@
 
 This is the GitHub Pages source for the Introduction to Multimedia Communications final project.
 
+[Open the Team 12 Learning Hub](https://ivander11.github.io/team12-ai-multimedia-hub/)
+
 ## Team workflow
 
 Each member owns one `section-N.html` page. To contribute in the GitHub website:

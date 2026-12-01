@@ -284,6 +284,7 @@ footer {
 .chapter-rail li, .article-outline li { margin-bottom: .5rem; }
 .chapter-rail a[aria-current="page"] { color: var(--ink); font-weight: 650; }
 .doc-article { grid-column: 2; grid-row: 1; min-width: 0; }
+.doc-article:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
 .doc-article section { margin-top: 1.9rem; }
 .doc-article section h2 {
   margin-bottom: .65rem;
@@ -314,6 +315,33 @@ footer {
 .workflow-steps strong { display: block; }
 .workflow-figure figcaption { margin-top: .6rem; font-size: .9rem; }
 .review-note { border-left: 3px solid var(--rule); padding-left: .8rem; color: var(--muted); }
+
+@media (width > 68rem) and (min-height: 32rem) {
+  .chapter-page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+  }
+
+  .chapter-page .docs-layout {
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 1.5rem 0;
+  }
+
+  .chapter-page .chapter-rail,
+  .chapter-page .article-outline {
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  .chapter-page .doc-article {
+    align-self: stretch;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    padding: 0 .75rem 2rem .25rem;
+  }
+}
 
 @media (max-width: 68rem) {
   .docs-layout { grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr); }
