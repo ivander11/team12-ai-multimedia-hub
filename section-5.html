@@ -6,7 +6,8 @@
   <title>Generative AI for Multimedia | Team 12</title>
   <script src="theme.js"></script>
   <script src="chapter-scroll.js" defer></script>
-  <link rel="stylesheet" href="style.css?v=chapter-scroll-3">
+  <script src="diffusion-demo.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=diffusion-demo">
 </head>
 <body class="chapter-page">
   <div class="chapter-bar">
@@ -41,7 +42,10 @@
     <aside class="article-outline" aria-label="In this article">
       <strong>In this article</strong>
       <ul>
+        <li><a href="#definition">What is generative AI?</a></li>
         <li><a href="#diffusion">Diffusion</a></li>
+        <li><a href="#noise-demo">Interactive noise demo</a></li>
+        <li><a href="#architectures">Architecture figures</a></li>
         <li><a href="#compare">Recognition and generation</a></li>
         <li><a href="#applications">Applications</a></li>
         <li><a href="#reflection">Learning reflection</a></li>
@@ -54,10 +58,13 @@
       <header class="section-title">
         <p class="eyebrow">Chapter 5</p>
         <h1 id="chapter-title">Generative AI for Multimedia</h1>
-        <p>Author details pending · Review draft</p>
+        <p>Ivander · 1123752 · Review draft</p>
       </header>
 
-      <p>A detector can locate a red bicycle in a photo. A generative model can create an image of a red bicycle in the rain from a written prompt. The first task predicts information about existing media. The second synthesizes media. Both use <a href="section-1.html">trained models at inference time</a>, but the kind of output changes what counts as success.</p>
+      <section aria-labelledby="definition">
+        <h2 id="definition">What is generative AI?</h2>
+        <p>Generative AI uses patterns learned from training data to synthesize new content, such as text, images, audio, or video. In this chapter, the focus is on generating images and video. A prompt like “a red bicycle in the rain” is a <em>condition</em> that guides what the model creates. The prompt can stay the same while different starting noise leads to different images <a href="#ref-latent">[2]</a>. See the <a href="section-1.html">fundamentals chapter</a> for the difference between learning patterns during training and using them at inference.</p>
+      </section>
 
       <section aria-labelledby="diffusion">
         <h2 id="diffusion">How diffusion generates media</h2>
@@ -75,8 +82,32 @@
         <p>Video adds a time dimension. The bicycle should stay recognizable as it moves, and adjacent frames should make sense together. Imagen Video is one example of a diffusion system that generates a base clip and then increases spatial resolution and frame rate with separate stages <a href="#ref-video">[3]</a>.</p>
       </section>
 
+      <section aria-labelledby="noise-demo">
+        <h2 id="noise-demo">Interactive demo: adding noise</h2>
+        <p>Move the slider to see an illustration of forward diffusion. As the noise weight increases, the original image contributes less to the result. A diffusion model learns to reverse this process during training. At generation time, it uses what it learned to turn random noise into a new sample <a href="#ref-ddpm">[1]</a>.</p>
+        <figure class="noise-demo" id="forward-diffusion" hidden>
+          <div class="noise-controls">
+            <label for="diffusion-noise">Noise variance weight</label>
+            <output for="diffusion-noise" id="diffusion-value">0%</output>
+            <input id="diffusion-noise" type="range" min="0" max="100" step="1" value="0" aria-describedby="noise-caption">
+          </div>
+          <canvas width="192" height="108" role="img" aria-label="A clean bicycle illustration" aria-describedby="noise-caption"></canvas>
+          <figcaption id="noise-caption">The browser mixes a fixed bicycle drawing with Gaussian noise using the weighting from DDPM Algorithm 1. Display values are clipped to the visible range. Moving the slider left reveals the same source drawing. It does not run a learned denoiser.</figcaption>
+        </figure>
+        <noscript>The interactive slider needs JavaScript. The paper shows real sampling results in its section on progressive generation <a href="#ref-ddpm">[1]</a>.</noscript>
+      </section>
+
+      <section aria-labelledby="architectures">
+        <h2 id="architectures">Architecture figures from the papers</h2>
+        <ul class="architecture-figures">
+          <li><a href="https://arxiv.org/html/2112.10752v2#S3.F3">Latent diffusion architecture, Figure 3</a><span>Rombach et al. show where conditioning enters the denoiser and how the latent connects to the image decoder.</span></li>
+          <li><a href="https://arxiv.org/html/2210.02303#S2.F6">Imagen Video sampling pipeline, Figure 6</a><span>Ho et al. show how a base clip passes through stages that increase frame resolution and frame rate.</span></li>
+        </ul>
+      </section>
+
       <section aria-labelledby="compare">
         <h2 id="compare">Recognition and generation</h2>
+        <p>The same bicycle makes the difference concrete. A detector takes an existing photo and reports where the bicycle is. A generator takes the prompt and synthesizes an image.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th scope="col">Question</th><th scope="col">Object detection</th><th scope="col">Text-conditioned generation</th></tr></thead>
@@ -116,7 +147,7 @@
 
       <section aria-labelledby="source-use">
         <h2 id="source-use">AI and source use</h2>
-        <p>Codex assisted with research, drafting, and the original workflow schematic. Research papers support the technical explanations, and vendor documentation supports the workflow examples. The author will review the sources, revise the reflection, and finalize the diagram before submission.</p>
+        <p>Codex assisted with research, drafting, the workflow schematic, and the JavaScript demo. Research papers support the technical explanations, and vendor documentation supports the workflow examples. Architecture links open the original authors’ figures. The author will review the sources and revise the reflection before submission.</p>
       </section>
     </article>
 

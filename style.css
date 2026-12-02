@@ -316,6 +316,43 @@ footer {
 .workflow-figure figcaption { margin-top: .6rem; font-size: .9rem; }
 .review-note { border-left: 3px solid var(--rule); padding-left: .8rem; color: var(--muted); }
 
+.noise-demo {
+  max-width: 34rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.noise-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem .75rem;
+}
+
+.noise-controls output { font-variant-numeric: tabular-nums; }
+
+.noise-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  min-height: 2.25rem;
+  accent-color: var(--link);
+}
+
+.noise-demo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: .5rem 0;
+  border: 1px solid var(--rule);
+}
+
+.noise-demo figcaption, .architecture-figures span { font-size: .9rem; color: var(--muted); }
+.architecture-figures li + li { margin-top: .6rem; }
+.architecture-figures span { display: block; }
+
 @media (min-width: 56rem) and (min-height: 28rem) {
   .chapter-page {
     display: grid;
