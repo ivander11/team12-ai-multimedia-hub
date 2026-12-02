@@ -16,14 +16,14 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #171d1a;
-  --surface: #202824;
-  --ink: #edf2ee;
-  --muted: #afbab4;
-  --rule: #485650;
-  --link: #a4d3c2;
-  --grid-line: #a4d3c211;
-  --hover: #263831;
+  --paper: #0d1117;
+  --surface: #151b23;
+  --ink: #f0f6fc;
+  --muted: #9198a1;
+  --rule: #3d444d;
+  --link: #58a6ff;
+  --grid-line: #9198a116;
+  --hover: #212830;
 }
 
 body {
@@ -323,6 +323,24 @@ footer {
     height: 100dvh;
   }
 
+  .chapter-page > .chapter-bar {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 180ms ease;
+  }
+
+  .chapter-page > .chapter-bar > * {
+    min-height: 0;
+    overflow: clip;
+  }
+
+  .chapter-page.bars-hidden > .chapter-bar:not(:focus-within) {
+    grid-template-rows: 0fr;
+  }
+
+  .chapter-page > .chapter-bar > footer { padding-block: 0; }
+  .chapter-page > .chapter-bar > footer .shell { padding-block: 1.25rem; }
+
   .chapter-page .docs-layout {
     grid-template-rows: minmax(0, 1fr);
     min-height: 0;
@@ -342,6 +360,10 @@ footer {
     scrollbar-gutter: stable;
     padding: 0 .75rem 2rem .25rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-page > .chapter-bar { transition: none; }
 }
 
 @media (56rem <= width <= 68rem) {
