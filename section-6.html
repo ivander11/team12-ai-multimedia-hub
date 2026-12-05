@@ -56,8 +56,7 @@
       <header class="section-title">
         <p class="eyebrow">Chapter 6</p>
         <h1 id="chapter-title">Applications, Evaluation &amp; Limitations</h1>
-        <p class="tutorial-lead">From Model Performance to Real-World Reliability</p>
-        <p>Ivander (1123752) · <a href="contributions.html#evaluation-source-use">Contribution and learning reflection</a></p>
+        <p>Ivander (1123752)</p>
       </header>
 
       <section aria-labelledby="applications">
@@ -93,15 +92,15 @@
         <div class="table-scroll compact-table">
           <table>
             <thead>
-              <tr><th scope="col">Task</th><th scope="col">Evaluation metric</th><th scope="col">What it measures</th></tr>
+              <tr><th scope="col">Task</th><th scope="col">Metrics / criteria</th><th scope="col">What they measure</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Image classification</th><td><a href="#ref-accuracy">Accuracy, F1-score</a></td><td>Fraction of correct labels and balance between precision and recall</td></tr>
-              <tr><th scope="row">Object detection</th><td><a href="#ref-yolo">mAP, IoU</a></td><td>Detection quality across confidence thresholds and overlap between boxes</td></tr>
-              <tr><th scope="row">Semantic segmentation</th><td><a href="#ref-acdc">mIoU</a></td><td>Pixel-level overlap between predicted and reference regions, averaged across classes</td></tr>
-              <tr><th scope="row">Speech recognition</th><td><a href="#ref-speech">WER</a></td><td>Word-level transcription errors</td></tr>
+              <tr><th scope="row">Image classification</th><td>Accuracy, F1-score</td><td>Fraction of correct labels and balance between precision and recall</td></tr>
+              <tr><th scope="row">Object detection</th><td>Mean average precision (mAP)<br>Intersection over union (IoU)</td><td>mAP summarizes detection performance. IoU measures overlap between predicted and reference boxes.</td></tr>
+              <tr><th scope="row">Semantic segmentation</th><td>Mean intersection over union (mIoU)</td><td>Mean overlap between predicted and reference regions across classes</td></tr>
+              <tr><th scope="row">Speech recognition</th><td>Word error rate (WER)</td><td>Word-level transcription errors</td></tr>
               <tr><th scope="row">Image generation</th><td>Visual fidelity, prompt alignment</td><td>Image quality and relevance to the prompt</td></tr>
-              <tr><th scope="row">Video generation</th><td><a href="#ref-vbench">VBench</a></td><td>Quality dimensions such as subject consistency and motion smoothness</td></tr>
+              <tr><th scope="row">Video generation</th><td>Subject consistency, motion smoothness (VBench)</td><td>How consistently subjects appear and how smoothly movement progresses across frames</td></tr>
             </tbody>
           </table>
         </div>
@@ -165,23 +164,29 @@
 
         <h3 id="autonomous-driving">Autonomous driving</h3>
         <p>Object detection and segmentation enable driving perception systems to identify vehicles, pedestrians, and road environments.</p>
-        <p>The <a href="#ref-acdc">ACDC benchmark</a> evaluates semantic segmentation under adverse conditions, including fog, rain, snow, and nighttime environments. These conditions demonstrate the importance of evaluating models beyond ideal operating environments.</p>
+        <p>The ACDC benchmark evaluates semantic segmentation under adverse conditions, including fog, rain, snow, and nighttime environments. These conditions demonstrate the importance of evaluating models beyond ideal operating environments.</p>
         <figure class="lesson-diagram">
           <a href="assets/acdc-figure-3.png" aria-label="Open the ACDC research figure at full size">
             <img class="chapter-diagram-image" src="assets/acdc-figure-3.png" width="1488" height="405" loading="lazy" alt="Nighttime, fog, and snow scenes are shown alongside pixel-level reference labels and segmentation predictions from three methods.">
           </a>
-          <figcaption>From left to right, the driving scene, reference labels, and predictions from FDA, DeepLabv3+, and HRNet. Figure 3 from <a href="https://www.research-collection.ethz.ch/server/api/core/bitstreams/41d10cba-8f9f-43fb-ba83-99df95de6057/content#page=8">Sakaridis, Dai, and Van Gool (ICCV 2021)</a>. Non-commercial use permitted.</figcaption>
+          <figcaption>From left to right, the driving scene, reference labels, and predictions from FDA, DeepLabv3+, and HRNet. Figure 3 from Sakaridis, Dai, and Van Gool (ICCV 2021).</figcaption>
         </figure>
 
         <h3 id="automatic-speech-recognition">Automatic speech recognition</h3>
         <p>Automatic speech recognition converts spoken audio into text for transcription, subtitles, and accessibility.</p>
-        <p><a href="#ref-speech">Word error rate (WER)</a> divides the number of substitutions, deletions, and insertions by the number of words in the reference transcript.</p>
+        <p>Word error rate (WER) divides the number of substitutions, deletions, and insertions by the number of words in the reference transcript.</p>
+        <figure class="lesson-diagram">
+          <a href="assets/koenecke-figure-1.jpg" aria-label="Open the original word error rate figure at full size">
+            <img class="chapter-diagram-image" src="assets/koenecke-figure-1.jpg" width="677" height="324" loading="lazy" alt="Point chart shows higher average word error rates for Black speakers across all five systems. Dashed lines mark averages of 35 percent and 19 percent for Black and white speakers, respectively.">
+          </a>
+          <figcaption>Average word error rates by speaker group and system. Figure 1 from Koenecke et al. (PNAS, 2020), reproduced unchanged under CC BY-NC-ND 4.0.</figcaption>
+        </figure>
+        <p>A 2020 study of five commercial speech recognition systems reported an average word error rate of 35% for Black speakers and 19% for white speakers in its matched sample. These findings demonstrate how overall performance metrics can conceal differences between speaker groups.</p>
         <p>Background noise, unfamiliar accents, and overlapping speech remain challenging conditions for speech recognition systems.</p>
       </section>
 
       <section aria-labelledby="limitations">
         <h2 id="limitations">Limitations and Challenges</h2>
-        <p>Despite its capabilities, multimedia AI faces technical, ethical, and computational challenges.</p>
         <div class="table-scroll compact-table">
           <table>
             <thead>
@@ -191,25 +196,25 @@
               <tr><th scope="row">Robustness</th><td>Performance may decrease under noise, occlusion, or poor lighting</td></tr>
               <tr><th scope="row">Generalization</th><td>Models may struggle with unfamiliar data or environments</td></tr>
               <tr><th scope="row">Bias</th><td>Performance may differ across demographic groups</td></tr>
-              <tr><th scope="row">Privacy</th><td>Images, videos, and recordings may contain sensitive personal information</td></tr>
+              <tr><th scope="row">Privacy</th><td>Multimedia data may contain sensitive personal information</td></tr>
               <tr><th scope="row">Copyright</th><td>Training data and generated content may raise intellectual property concerns</td></tr>
               <tr><th scope="row">Misinformation</th><td>Synthetic media can be used to create misleading content</td></tr>
               <tr><th scope="row">Computational cost</th><td>Complex models may require significant processing resources</td></tr>
             </tbody>
           </table>
         </div>
-        <p>A <a href="#ref-speech">2020 study of five commercial speech recognition systems</a> reported an average word error rate of 35% for Black speakers and 19% for white speakers in its matched sample. This demonstrates how aggregate performance metrics can conceal differences across demographic groups.</p>
-        <figure class="lesson-diagram">
-          <a href="assets/koenecke-figure-1.jpg" aria-label="Open the original word error rate figure at full size">
-            <img class="chapter-diagram-image" src="assets/koenecke-figure-1.jpg" width="677" height="324" loading="lazy" alt="Point chart shows higher average word error rates for Black speakers across all five systems. Dashed lines mark averages of 35 percent and 19 percent for Black and white speakers, respectively.">
-          </a>
-          <figcaption>Average word error rates by speaker group and system. Figure 1 from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/#fig01">Koenecke et al. (PNAS, 2020)</a>, reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
-        </figure>
+        <h3>Practical trade-offs</h3>
+        <ul>
+          <li><strong>Accuracy vs. speed:</strong> More computationally demanding models may improve accuracy at the expense of inference latency.</li>
+          <li><strong>Precision vs. recall:</strong> Lowering a detection threshold can reduce missed objects but increase false positives.</li>
+          <li><strong>Quality vs. resources:</strong> Higher-resolution media requires more processing power and memory.</li>
+        </ul>
+        <p>Reliable deployment requires representative test data, evaluation under realistic conditions, protection of sensitive information, and continuous monitoring of model performance.</p>
       </section>
 
       <section aria-labelledby="deployment">
         <h2 id="deployment">Responsible AI Deployment</h2>
-        <p>High benchmark performance does not necessarily guarantee reliable real-world performance. Developers should evaluate models under diverse conditions, balance accuracy with computational efficiency, protect sensitive information, and <a href="#ref-nist">monitor failures after deployment</a>.</p>
+        <p>High benchmark performance does not necessarily guarantee reliable real-world performance. Developers should evaluate models under diverse conditions, balance accuracy with computational efficiency, protect sensitive information, and monitor failures after deployment.</p>
         <p>Effective multimedia AI requires not only strong model performance but also reliability, fairness, and responsible use.</p>
       </section>
 
@@ -229,7 +234,7 @@
           <li id="ref-accuracy"><cite><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Classification: Accuracy, Recall, Precision, and Related Metrics</a></cite>. Google for Developers, Machine Learning Crash Course lesson. Explains fundamental classification metrics and the limitations of relying solely on accuracy. Read the class imbalance example to see when other metrics are more informative.</li>
           <li id="ref-yolo"><cite><a href="https://docs.ultralytics.com/guides/yolo-performance-metrics/">YOLO Performance Metrics: mAP50, mAP50-95, Precision and Recall</a></cite>. Ultralytics technical guide. Defines precision, recall, intersection over union (IoU), and mean average precision (mAP). Compare mAP50 with mAP50–95 to see how stricter overlap requirements affect evaluation.</li>
           <li id="ref-acdc"><cite><a href="https://openaccess.thecvf.com/content/ICCV2021/html/Sakaridis_ACDC_The_Adverse_Conditions_Dataset_With_Correspondences_for_Semantic_Driving_ICCV_2021_paper.html">ACDC: The Adverse Conditions Dataset With Correspondences for Semantic Driving Scene Understanding</a></cite>. Christos Sakaridis, Dengxin Dai, and Luc Van Gool, ICCV paper (2021). Introduces a driving scene segmentation benchmark. Compare the benchmark results across the four weather and lighting conditions.</li>
-          <li id="ref-speech"><cite><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/">Racial Disparities in Automated Speech Recognition</a></cite>. Allison Koenecke et al., PNAS paper (2020). DOI 10.1073/pnas.1915768117. Reports differences in speech recognition performance across demographic groups. See Figure 1 for the breakdown across systems.</li>
+          <li id="ref-speech"><cite><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/">Racial Disparities in Automated Speech Recognition</a></cite>. Allison Koenecke et al., PNAS paper (2020). DOI 10.1073/pnas.1915768117. Reports differences in speech recognition performance across demographic groups. See Figure 1 for the breakdown across systems. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Figure license</a>.</li>
           <li id="ref-vbench"><cite><a href="https://arxiv.org/abs/2311.17982">VBench: Comprehensive Benchmark Suite for Video Generative Models</a></cite>. Ziqi Huang et al., CVPR paper (2024). Introduces a framework for evaluating generated video across multiple dimensions. Compare how it evaluates subject consistency and motion smoothness.</li>
           <li id="ref-nist"><cite><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a></cite>. NIST technical report (2024). Discusses privacy, intellectual property, and information integrity. Use its suggested actions to connect these risks to deployment and monitoring practices.</li>
         </ol>
