@@ -67,6 +67,7 @@
           <a href="assets/foundation-model.png" aria-label="Open the foundation model diagram at full size">
             <img class="chapter-diagram-image" src="assets/foundation-model.png" width="2476" height="1322" loading="lazy" alt="A foundation model learns from training data. At inference, a prompt guides it to generate supported outputs such as text, images, audio, or video.">
           </a>
+          <figcaption>Training and prompting play different roles. Supported media and parameter counts vary by model.</figcaption>
         </figure>
       </section>
 
@@ -115,8 +116,8 @@
             </thead>
             <tbody>
               <tr><th scope="row">GAN</th><td>Competition between a generator and discriminator</td></tr>
-              <tr><th scope="row">VAE</th><td>Sampling from a learned latent distribution</td></tr>
-              <tr><th scope="row">Transformer</th><td>Attention-based sequence modeling</td></tr>
+              <tr><th scope="row">VAE</th><td>Decoding samples drawn from a latent distribution</td></tr>
+              <tr><th scope="row">Transformer</th><td><a href="#ref-transformer">Attention-based sequence modeling</a></td></tr>
               <tr><th scope="row"><a href="#diffusion">Diffusion model</a></th><td>Progressive denoising</td></tr>
             </tbody>
           </table>
@@ -126,7 +127,7 @@
 
       <section aria-labelledby="diffusion">
         <h2 id="diffusion">Understanding diffusion models</h2>
-        <p>Diffusion models generate content by learning to reverse a gradual noise corruption process. Denoising Diffusion Probabilistic Models (DDPM) demonstrated the effectiveness of this approach for image synthesis.</p>
+        <p>Diffusion models generate content by learning to reverse a gradual noise corruption process. <a href="#ref-ddpm">Denoising Diffusion Probabilistic Models (DDPM)</a> demonstrated the effectiveness of this approach for image synthesis.</p>
         <p>The diffusion process consists of two stages:</p>
         <ul>
           <li><strong>Forward diffusion:</strong> Gaussian noise is progressively added to training images until their original structure becomes nearly indistinguishable.</li>
@@ -136,9 +137,10 @@
           <a href="assets/diffusion-model.png" aria-label="Open the diffusion diagram at full size">
             <img class="chapter-diagram-image" src="assets/diffusion-model.png" width="2476" height="1488" loading="lazy" alt="Forward noising progressively obscures a cat illustration. Reverse diffusion starts from noise and uses learned denoising steps to generate a new sample. The percentages are illustrative.">
           </a>
+          <figcaption>The noise percentages illustrate the idea. During generation, sampling starts from fresh Gaussian noise.</figcaption>
         </figure>
 
-        <p>Latent Diffusion Models (LDMs) improve computational efficiency by performing diffusion within a compressed latent representation instead of directly processing individual image pixels. This reduces computational requirements while preserving important visual information.</p>
+        <p><a href="#ref-latent">Latent diffusion models</a> denoise a compressed representation. Operating in this smaller space reduces computational requirements compared with pixel-space diffusion.</p>
       </section>
 
       <section aria-labelledby="image-and-video">
@@ -146,7 +148,7 @@
 
         <h3 id="image-generation">Text-conditioned image generation</h3>
         <p>Text-conditioned generation enables users to control generated content through natural language prompts.</p>
-        <p>In latent diffusion models, a text encoder converts prompts into numerical representations called <strong>embeddings</strong>. These embeddings guide the denoising network through mechanisms such as <strong>cross-attention</strong>, allowing the generated image to reflect the requested content.</p>
+        <p>In text-conditioned latent diffusion, a text encoder converts prompts into numerical representations called <strong>embeddings</strong>. The denoising network can use <a href="#ref-latent">cross-attention</a> to incorporate those embeddings and guide the image toward the requested content.</p>
         <p>The generation workflow consists of:</p>
         <ol>
           <li>Receiving a text prompt.</li>
@@ -159,18 +161,19 @@
           <a href="assets/text-conditioned-image-generation.png" aria-label="Open the text-conditioned image generation diagram at full size">
             <img class="chapter-diagram-image" src="assets/text-conditioned-image-generation.png" width="1774" height="887" loading="lazy" alt="The encoded prompt ‘A red bicycle in the rain’ guides repeated denoising from random latent noise. A decoder produces an image. Two possible outputs show the bicycle by a puddle in daylight and under a streetlamp at night.">
           </a>
+          <figcaption>Illustrative outputs. Separate runs can produce different scenes from the same prompt.</figcaption>
         </figure>
 
         <h3 id="video-generation">Video generation</h3>
         <p>Video generation extends image synthesis into the temporal dimension. Instead of generating a single image, the model produces sequences of frames while attempting to maintain consistent appearance, motion and spatial relationships.</p>
-        <p>Video diffusion models extend image diffusion architectures to incorporate temporal information, enabling text-conditioned video synthesis.</p>
+        <p><a href="#ref-modelscope">ModelScopeT2V</a> extends a text-to-image diffusion architecture with layers that model relationships across frames.</p>
         <p>However, maintaining temporal consistency and realistic motion remains a significant challenge.</p>
         <p><strong>Research example.</strong> <a href="https://arxiv.org/pdf/2308.06571#page=2">View Figure 1</a> from <a href="#ref-modelscope">Wang et al. (2023)</a>. Each row pairs a text prompt with selected frames generated by ModelScopeT2V. In the panda example, compare how the bamboo moves while the panda and rocky setting remain recognizable.</p>
       </section>
 
       <section aria-labelledby="applications">
         <h2 id="applications">Applications and limitations</h2>
-        <p>Generative AI supports applications in entertainment, education, product design, software development and synthetic data generation. It enables rapid prototyping, creative exploration and content production.</p>
+        <p>Photoshop’s <a href="#ref-adobe">Generative Fill</a> can add or extend part of an image from a text prompt on a separate layer. In filmmaking, <a href="#ref-runway">Runway’s workflow</a> starts with a storyboard, generates short shots, and assembles them in a video editor.</p>
         <p>However, generated outputs may contain inaccuracies, visual artifacts, biases or unrealistic physical behavior. Additional concerns include copyright, privacy, misinformation and computational requirements.</p>
         <p>Understanding these limitations is essential for evaluating and responsibly deploying generative AI systems.</p>
       </section>
@@ -188,12 +191,14 @@
         <ul class="source-list">
           <li>Stryker, C., &amp; Scapicchio, M. (2024). <cite><a href="https://www.ibm.com/think/topics/generative-ai">What Is Generative AI?</a></cite> IBM Think. Introduces the model workflow, output types, and limitations.</li>
           <li id="ref-intro">GeeksforGeeks. (2026). <cite><a href="https://www.geeksforgeeks.org/artificial-intelligence/what-is-generative-ai/">What Is Generative AI?</a></cite> Gives a tutorial overview of model approaches and media types.</li>
-          <li>Sable, A. (2025). <cite><a href="https://adarshsable.medium.com/generative-ai-the-shift-from-recognition-to-creation-9c36342fc40e">Generative AI: The Shift from Recognition to Creation.</a></cite> Medium. Introduces the difference between recognizing content and creating it.</li>
-          <li>Vaswani, A., et al. (2017). <cite><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need.</a></cite> NeurIPS. Describes attention and generation one token at a time.</li>
+          <li id="ref-transformer">Vaswani, A., et al. (2017). <cite><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need.</a></cite> NeurIPS paper. Introduces the Transformer architecture. Figure 1 shows where attention fits in the encoder and decoder.</li>
           <li id="ref-ddpm">Ho, J., Jain, A., &amp; Abbeel, P. (2020). <cite><a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models.</a></cite> NeurIPS. Algorithms 1 and 2 show training and sampling, including the Gaussian starting point.</li>
+          <li id="ref-latent">Rombach, R., Blattmann, A., Lorenz, D., Esser, P., &amp; Ommer, B. (2022). <cite><a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models.</a></cite> CVPR paper. Figure 3 shows where latent denoising, cross-attention, and decoding fit in the generation pipeline.</li>
           <li>Google DeepMind. (2024). <cite><a href="https://arxiv.org/abs/2408.07009">Imagen 3.</a></cite> Technical report. Shows examples of latent diffusion for text-to-image generation and evaluates prompt alignment.</li>
           <li id="ref-modelscope">Wang, J., Yuan, H., Chen, D., Zhang, Y., Wang, X., &amp; Zhang, S. (2023). <cite><a href="https://arxiv.org/abs/2308.06571">ModelScope Text-to-Video Technical Report.</a></cite> Figure 1 pairs text prompts with frames from generated videos. Figure 2 shows how the model uses a text embedding to guide video denoising.</li>
           <li id="ref-video">Brooks, T., et al. (2024). <cite><a href="https://openai.com/index/video-generation-models-as-world-simulators/">Video Generation Models as World Simulators.</a></cite> OpenAI technical report. Describes video diffusion across space and time and documents limitations.</li>
+          <li id="ref-adobe">Clark, P. (2023). <cite><a href="https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly">Dream Bigger: Get Started with Generative Fill, Powered by Adobe Firefly Generative AI Now in Photoshop.</a></cite> Adobe product article. See how a prompt can extend an image on a separate layer.</li>
+          <li id="ref-runway">Runway. <cite><a href="https://help.runwayml.com/hc/en-us/articles/26871350018835-How-to-create-longer-videos-and-films">How to Create Longer Videos and Films.</a></cite> Product guide. Follow the workflow from a storyboard through shot generation and editing.</li>
         </ul>
       </section>
     </article>

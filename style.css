@@ -295,8 +295,17 @@ footer {
 .doc-article [id] { scroll-margin-top: 1rem; }
 .doc-article .section-title { margin-bottom: 1rem; }
 .doc-article cite { font-style: normal; }
-.doc-article .source-list li { margin-bottom: .75rem; }
+.source-list li { margin-bottom: .75rem; }
 .doc-article .table-scroll { overflow-x: auto; }
+.compact-table th, .compact-table td {
+  padding: .38rem .55rem;
+  line-height: 1.35;
+}
+.evaluation-formula math { font-size: 1.08em; }
+
+@media (max-width: 30rem) {
+  .compact-table th, .compact-table td { padding: .3rem .4rem; }
+}
 
 .tutorial-page .tutorial-lead {
   max-width: 64ch;

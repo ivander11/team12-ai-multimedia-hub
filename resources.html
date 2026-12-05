@@ -1,1 +1,155 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resource Library | Team 12</title><script src="theme.js"></script><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><div class="shell brand"><div><p class="eyebrow">TEAM 12 · ARTIFICIAL INTELLIGENCE FOR MULTIMEDIA</p><h1><a href="index.html">Learning Hub</a></h1></div><nav><a href="index.html">Home</a><a aria-current="page" href="resources.html">Resources</a><a href="contributions.html">Contributions</a></nav></div></header><main class="shell"><div class="section-title"><p class="eyebrow">SHARED REFERENCE INDEX</p><h2>Resource library</h2><p>A shared index of sources cited across the six pages. Each personal page must still include its own five annotated resources.</p></div><div class="content"><article><section><h3>How to add a resource</h3><p>Use the format below. Keep sources accurate, directly relevant, and readable by someone learning the topic for the first time.</p><div class="placeholder"><strong>Full title</strong> — Author/Organization (Year). <em>Type.</em> <a href="#">Stable URL or DOI</a>.<br><strong>Supports:</strong> [specific claim or concept].<br><strong>Why read it:</strong> [specific reason it helps a learner].<br><strong>Used by:</strong> [Section number].</div></section><section><h3>Primary papers, standards & official technical sources</h3><p class="placeholder">Add shared authoritative references here after every member verifies their use.</p></section><section><h3>Teaching resources & technical documentation</h3><p class="placeholder">Add reputable explanatory sources here.</p></section><section><h3>Documented applications & cases</h3><p class="placeholder">Add credible case studies, project documentation, or research demos here.</p></section></article><aside><h3>Quality check</h3><ul class="checklist"><li>No invented DOI, citation, result, or link</li><li>Every source opens publicly</li><li>At least one authority-level source per page</li><li>Sources support the exact nearby claim</li></ul></aside></div></main><footer><div class="shell">Team 12 · Resource Library</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resource Library | Team 12</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell brand">
+      <div>
+        <p class="eyebrow">TEAM 12 · ARTIFICIAL INTELLIGENCE FOR MULTIMEDIA</p>
+        <h1><a href="index.html">Learning Hub</a></h1>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a aria-current="page" href="resources.html">Resources</a>
+        <a href="contributions.html">Contributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="section-title">
+      <h2>Resource library</h2>
+      <p>Browse the group’s cited papers, technical reports, documentation, and tutorials by topic.</p>
+    </header>
+
+    <div class="content">
+      <article aria-label="Sources by topic">
+        <section aria-labelledby="generative-ai">
+          <h3 id="generative-ai">Generative AI</h3>
+          <ul class="source-list">
+            <li>
+              <cite><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></cite><br>
+              Ashish Vaswani et al. · NeurIPS paper (2017)<br>
+              Introduces the Transformer architecture and its attention-based encoder and decoder. Open Figure 1 to see where self-attention and encoder–decoder attention fit.
+            </li>
+            <li>
+              <cite><a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a></cite><br>
+              Jonathan Ho, Ajay Jain, and Pieter Abbeel · NeurIPS paper (2020)<br>
+              Supports the distinction between training a denoiser and sampling an image. Compare Algorithms 1 and 2 to see where Gaussian noise is used in each stage.
+            </li>
+            <li>
+              <cite><a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a></cite><br>
+              Robin Rombach et al. · CVPR paper (2022)<br>
+              Introduces diffusion in a compressed representation. Use Figure 3 to trace how cross-attention guides denoising and where the decoder returns the result to image space.
+            </li>
+            <li>
+              <cite><a href="https://arxiv.org/abs/2408.07009">Imagen 3</a></cite><br>
+              Imagen Team, Google · Technical report (2024)<br>
+              Describes a latent diffusion model for text-to-image generation. Compare the sample images with their prompts to see what the report means by prompt alignment.
+            </li>
+            <li>
+              <cite><a href="https://arxiv.org/abs/2308.06571">ModelScope Text-to-Video Technical Report</a></cite><br>
+              Jiuniu Wang et al. · Technical report (2023)<br>
+              Shows how a text-conditioned diffusion model produces video frames. Compare the prompts and frame sequences in Figure 1, then use Figure 2 to trace the text conditioning.
+            </li>
+            <li>
+              <cite><a href="https://openai.com/index/video-generation-models-as-world-simulators/">Video generation models as world simulators</a></cite><br>
+              Tim Brooks et al., OpenAI · Technical report (2024)<br>
+              Describes diffusion over spacetime patches. Read the limitations section to see examples of physical interactions and object persistence breaking down in generated clips.
+            </li>
+            <li>
+              <cite><a href="https://www.ibm.com/think/topics/generative-ai">What is generative AI?</a></cite><br>
+              Cole Stryker and Mark Scapicchio, IBM Think · Overview article (2024)<br>
+              Introduces foundation models and generative AI output types. Start with the workflow overview for a plain-language explanation of training, tuning, and generation.
+            </li>
+            <li>
+              <cite><a href="https://www.geeksforgeeks.org/artificial-intelligence/what-is-generative-ai/">What is Generative AI</a></cite><br>
+              GeeksforGeeks · Tutorial (updated 2026)<br>
+              Summarizes generative AI across media. Use the “By Media Type” section to compare how text, images, speech, and video are produced.
+            </li>
+            <li>
+              <cite><a href="https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly">Dream Bigger: Get Started with Generative Fill, Powered by Adobe Firefly Generative AI Now in Photoshop</a></cite><br>
+              Pam Clark, Adobe · Product article (2023)<br>
+              Documents generative editing on a separate Photoshop layer. See its example of extending the edges of a photograph with a prompt.
+            </li>
+            <li>
+              <cite><a href="https://help.runwayml.com/hc/en-us/articles/26871350018835-How-to-create-longer-videos-and-films">How to Create Longer Videos and Films</a></cite><br>
+              Runway · Product guide<br>
+              Describes planning and assembling short generated video clips. Use the storyboard section to see how each planned shot becomes a generation prompt.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="vision">
+          <h3 id="vision">Image recognition and segmentation</h3>
+          <ul class="source-list">
+            <li>
+              <cite><a href="https://docs.ultralytics.com/guides/yolo-performance-metrics/">YOLO Performance Metrics: mAP50, mAP50-95, Precision and Recall</a></cite><br>
+              Ultralytics · Technical guide<br>
+              Defines detection precision, recall, and box overlap. Compare mAP50 with mAP50–95 to see how overlap requirements change the evaluation.
+            </li>
+            <li>
+              <cite><a href="https://openaccess.thecvf.com/content/ICCV2021/html/Sakaridis_ACDC_The_Adverse_Conditions_Dataset_With_Correspondences_for_Semantic_Driving_ICCV_2021_paper.html">ACDC: The Adverse Conditions Dataset With Correspondences for Semantic Driving Scene Understanding</a></cite><br>
+              Christos Sakaridis, Dengxin Dai, and Luc Van Gool · ICCV paper (2021)<br>
+              Documents semantic segmentation under fog, nighttime, rain, and snow. Use the benchmark tables to compare results across conditions.
+            </li>
+            <li>
+              <cite><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Classification: Accuracy, Recall, Precision, and Related Metrics</a></cite><br>
+              Google for Developers · Machine Learning Crash Course lesson<br>
+              Explains classification metrics and their limits. Use the class imbalance example to see when accuracy can hide errors.
+            </li>
+            <li>
+              <cite><a href="https://roboflow.com/blog/image-segmentation">What Is Image Segmentation?</a></cite><br>
+              Roboflow · Tutorial (2025)<br>
+              Explains pixel-level segmentation and the differences between semantic, instance, and panoptic segmentation. Use its illustrated examples to compare the outputs.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="generation-evaluation">
+          <h3 id="generation-evaluation">Video generation evaluation</h3>
+          <ul class="source-list">
+            <li>
+              <cite><a href="https://arxiv.org/abs/2311.17982">VBench: Comprehensive Benchmark Suite for Video Generative Models</a></cite><br>
+              Ziqi Huang et al. · CVPR paper (2024)<br>
+              Breaks video quality into dimensions including subject consistency and motion smoothness. Use the evaluation breakdown to see why a clip can score differently on those two dimensions.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="speech-deployment">
+          <h3 id="speech-deployment">Speech recognition and deployment risks</h3>
+          <ul class="source-list">
+            <li>
+              <cite><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/">Racial Disparities in Automated Speech Recognition</a></cite><br>
+              Allison Koenecke et al. · PNAS paper (2020)<br>
+              Reports differences in word error rates across speaker groups in five commercial systems. Compare the group-level results in Figure 1 to see what an overall average could hide.
+            </li>
+            <li>
+              <cite><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a></cite><br>
+              National Institute of Standards and Technology · NIST AI 600-1 report (2024)<br>
+              Identifies risks such as data privacy and intellectual property in generative AI. Consult the suggested actions to connect those risks with practical steps for evaluation and monitoring.
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <aside aria-labelledby="chapter-references">
+        <h3 id="chapter-references">Chapter annotations</h3>
+        <ul>
+          <li><a href="section-5.html#references">Generative AI</a></li>
+          <li><a href="section-6.html#references">Applications, Evaluation &amp; Limitations</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer><div class="shell">Team 12 · Resource Library</div></footer>
+</body>
+</html>

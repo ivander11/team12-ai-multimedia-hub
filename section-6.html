@@ -6,9 +6,9 @@
   <title>Applications, Evaluation &amp; Limitations | Team 12</title>
   <script src="theme.js"></script>
   <script src="chapter-scroll.js" defer></script>
-  <link rel="stylesheet" href="style.css?v=chapter-scroll-3">
+  <link rel="stylesheet" href="style.css?v=chapter-6-tables">
 </head>
-<body class="chapter-page">
+<body class="chapter-page tutorial-page">
   <div class="chapter-bar">
     <header class="site-header">
       <div class="shell brand">
@@ -41,10 +41,14 @@
     <aside class="article-outline" aria-label="In this article">
       <strong>In this article</strong>
       <ul>
-        <li><a href="#explanation">Core explanation</a></li>
-        <li><a href="#diagram">Student-created concept diagram</a></li>
-        <li><a href="#comparison">Comparison or structured summary</a></li>
-        <li><a href="#chapter-notes">Connect this page</a></li>
+        <li><a href="#applications">Applications of Multimedia AI</a></li>
+        <li><a href="#explanation">Evaluating Multimedia AI</a></li>
+        <li><a href="#diagram">Understanding precision and recall</a></li>
+        <li><a href="#real-world">Real-World Applications</a></li>
+        <li><a href="#limitations">Limitations and Challenges</a></li>
+        <li><a href="#deployment">Responsible AI Deployment</a></li>
+        <li><a href="#related-topics">Explore Related Topics</a></li>
+        <li><a href="#references">Annotated References</a></li>
       </ul>
     </aside>
 
@@ -52,37 +56,183 @@
       <header class="section-title">
         <p class="eyebrow">Chapter 6</p>
         <h1 id="chapter-title">Applications, Evaluation &amp; Limitations</h1>
-        <p>Owner: <strong>[Name · Student ID]</strong>. Decide what a model should be measured on and where technical performance does not settle the real-world question.</p>
+        <p class="tutorial-lead">From Model Performance to Real-World Reliability</p>
+        <p>Ivander (1123752) · <a href="contributions.html#evaluation-source-use">Contribution and learning reflection</a></p>
       </header>
 
-      <section aria-labelledby="explanation">
-        <h2 id="explanation">Core explanation</h2>
-        <p class="placeholder">Explain task-specific metrics, robustness, bias, privacy, copyright, failure cases, and deployment constraints. Do not treat any single score as proof a system is safe or fit for all uses.</p>
-      </section>
-
-      <section aria-labelledby="diagram">
-        <h2 id="diagram">Student-created concept diagram</h2>
-        <div class="diagram">Task → metric → stress test / human review → deployment decision<br><small>Replace with your own diagram.</small></div>
-      </section>
-
-      <section aria-labelledby="comparison">
-        <h2 id="comparison">Comparison or structured summary</h2>
-        <div class="table-scroll">
+      <section aria-labelledby="applications">
+        <h2 id="applications">Applications of Multimedia AI</h2>
+        <p>Multimedia AI enables machines to analyze, interpret, and generate images, audio, and video. These capabilities support applications in healthcare, transportation, manufacturing, entertainment, and communication.</p>
+        <figure class="lesson-diagram">
+          <a href="assets/multimedia-ai-applications.png" aria-label="Open the five multimedia AI tasks diagram at full size">
+            <img class="chapter-diagram-image" src="assets/multimedia-ai-applications.png" width="1536" height="1024" alt="Classification gives a bicycle photo one label. Detection puts a box around the bicycle. Segmentation labels the bicycle, vegetation, and pavement pixel by pixel. Speech recognition transcribes audio. Generative AI produces a bicycle image from a text prompt.">
+          </a>
+        </figure>
+        <div class="table-scroll compact-table">
           <table>
-            <tr><th>AI task</th><th>Useful metric</th><th>Metric limitation</th></tr>
-            <tr><td>Classification</td><td>[Fill in]</td><td>[Fill in]</td></tr>
-            <tr><td>Generative media</td><td>[Fill in]</td><td>[Fill in]</td></tr>
+            <thead>
+              <tr><th scope="col">AI technology</th><th scope="col">Example application</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Image classification</th><td>Organizing photographs by subject</td></tr>
+              <tr><th scope="row">Object detection</th><td>Locating vehicles and pedestrians</td></tr>
+              <tr><th scope="row">Image segmentation</th><td>Identifying roads and objects pixel by pixel</td></tr>
+              <tr><th scope="row">Speech recognition</th><td>Automatic transcription and subtitles</td></tr>
+              <tr><th scope="row">Generative AI</th><td>Creating images, videos, and narration</td></tr>
+            </tbody>
           </table>
         </div>
-        <p class="placeholder">Add documented cases, two contextual links, reflection, and five annotated resources below this draft.</p>
+        <p>The effectiveness of these applications depends on how accurately, efficiently, and reliably AI systems perform their intended tasks.</p>
       </section>
 
-      <section aria-labelledby="chapter-notes">
-        <h2 id="chapter-notes">Connect this page</h2>
+      <section aria-labelledby="explanation">
+        <h2 id="explanation">Evaluating Multimedia AI</h2>
+        <p>AI models are evaluated using test data that was not used during training. Different multimedia tasks require different evaluation metrics depending on their objectives and outputs.</p>
+
+        <h3 id="comparison">Task-specific evaluation metrics</h3>
+        <div class="table-scroll compact-table">
+          <table>
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">Evaluation metric</th><th scope="col">What it measures</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Image classification</th><td><a href="#ref-accuracy">Accuracy, F1-score</a></td><td>Fraction of correct labels and balance between precision and recall</td></tr>
+              <tr><th scope="row">Object detection</th><td><a href="#ref-yolo">mAP, IoU</a></td><td>Detection quality across confidence thresholds and overlap between boxes</td></tr>
+              <tr><th scope="row">Semantic segmentation</th><td><a href="#ref-acdc">mIoU</a></td><td>Pixel-level overlap between predicted and reference regions, averaged across classes</td></tr>
+              <tr><th scope="row">Speech recognition</th><td><a href="#ref-speech">WER</a></td><td>Word-level transcription errors</td></tr>
+              <tr><th scope="row">Image generation</th><td>Visual fidelity, prompt alignment</td><td>Image quality and relevance to the prompt</td></tr>
+              <tr><th scope="row">Video generation</th><td><a href="#ref-vbench">VBench</a></td><td>Quality dimensions such as subject consistency and motion smoothness</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Accuracy alone may be insufficient for evaluating AI performance. For example, high classification accuracy can hide errors in rare classes, while realistic generated images may fail to follow the user's prompt.</p>
+
+        <h3 id="diagram">Understanding precision and recall</h3>
+        <figure class="lesson-diagram">
+          <a href="assets/bicycle-detection-metrics.png?v=detection-labels" aria-label="Open the bicycle detection diagram at full size">
+            <img class="chapter-diagram-image" src="assets/bicycle-detection-metrics.png?v=detection-labels" width="1500" height="585" loading="lazy" alt="Three bicycles are detected correctly. A street sign is incorrectly detected as a bicycle. A dashed box marks the actual location of a fourth bicycle the detector missed.">
+          </a>
+          <figcaption>The dashed box marks the missed bicycle's reference location.</figcaption>
+        </figure>
+        <p>Consider an object detector that correctly identifies three bicycles, incorrectly identifies a street sign as a bicycle, and misses another bicycle.</p>
+        <div class="table-scroll compact-table">
+          <table>
+            <thead>
+              <tr><th scope="col">Prediction outcome</th><th scope="col">Description</th><th scope="col">Count</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">True Positive (TP)</th><td>Correctly detected bicycle</td><td>3</td></tr>
+              <tr><th scope="row">False Positive (FP)</th><td>Incorrect bicycle detection</td><td>1</td></tr>
+              <tr><th scope="row">False Negative (FN)</th><td>Missed bicycle</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="evaluation-formula">
+          <math aria-label="Precision equals true positives divided by the sum of true positives and false positives, which is 75 percent.">
+            <mtext>Precision</mtext><mo>=</mo>
+            <mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FP</mi></mrow></mfrac>
+            <mo>=</mo><mn>75</mn><mo>%</mo>
+          </math><br>
+          Measures the proportion of positive predictions that are correct.
+        </p>
+        <p class="evaluation-formula">
+          <math aria-label="Recall equals true positives divided by the sum of true positives and false negatives, which is 75 percent.">
+            <mtext>Recall</mtext><mo>=</mo>
+            <mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac>
+            <mo>=</mo><mn>75</mn><mo>%</mo>
+          </math><br>
+          Measures the proportion of actual objects that are successfully detected.
+        </p>
+        <p class="evaluation-formula">
+          <math aria-label="F1 equals twice precision times recall, divided by the sum of precision and recall, which is 75 percent.">
+            <msub><mi>F</mi><mn>1</mn></msub><mo>=</mo>
+            <mfrac>
+              <mrow><mn>2</mn><mo>×</mo><mtext>Precision</mtext><mo>×</mo><mtext>Recall</mtext></mrow>
+              <mrow><mtext>Precision</mtext><mo>+</mo><mtext>Recall</mtext></mrow>
+            </mfrac>
+            <mo>=</mo><mn>75</mn><mo>%</mo>
+          </math><br>
+          Represents the harmonic mean of precision and recall.
+        </p>
+        <p>Lowering the detection confidence threshold may improve recall but can also introduce more false positives, potentially reducing precision.</p>
+
+        <h3 id="computational-performance">Computational performance</h3>
+        <p>Practical AI systems must also consider inference latency, frames per second (FPS), and memory consumption. A highly accurate model may still be unsuitable for real-time applications if its processing speed is insufficient.</p>
+      </section>
+
+      <section aria-labelledby="real-world">
+        <h2 id="real-world">Real-World Applications</h2>
+
+        <h3 id="autonomous-driving">Autonomous driving</h3>
+        <p>Object detection and segmentation enable driving perception systems to identify vehicles, pedestrians, and road environments.</p>
+        <p>The <a href="#ref-acdc">ACDC benchmark</a> evaluates semantic segmentation under adverse conditions, including fog, rain, snow, and nighttime environments. These conditions demonstrate the importance of evaluating models beyond ideal operating environments.</p>
+        <figure class="lesson-diagram">
+          <a href="assets/acdc-figure-3.png" aria-label="Open the ACDC research figure at full size">
+            <img class="chapter-diagram-image" src="assets/acdc-figure-3.png" width="1488" height="405" loading="lazy" alt="Nighttime, fog, and snow scenes are shown alongside pixel-level reference labels and segmentation predictions from three methods.">
+          </a>
+          <figcaption>From left to right, the driving scene, reference labels, and predictions from FDA, DeepLabv3+, and HRNet. Figure 3 from <a href="https://www.research-collection.ethz.ch/server/api/core/bitstreams/41d10cba-8f9f-43fb-ba83-99df95de6057/content#page=8">Sakaridis, Dai, and Van Gool (ICCV 2021)</a>. Non-commercial use permitted.</figcaption>
+        </figure>
+
+        <h3 id="automatic-speech-recognition">Automatic speech recognition</h3>
+        <p>Automatic speech recognition converts spoken audio into text for transcription, subtitles, and accessibility.</p>
+        <p><a href="#ref-speech">Word error rate (WER)</a> divides the number of substitutions, deletions, and insertions by the number of words in the reference transcript.</p>
+        <p>Background noise, unfamiliar accents, and overlapping speech remain challenging conditions for speech recognition systems.</p>
+      </section>
+
+      <section aria-labelledby="limitations">
+        <h2 id="limitations">Limitations and Challenges</h2>
+        <p>Despite its capabilities, multimedia AI faces technical, ethical, and computational challenges.</p>
+        <div class="table-scroll compact-table">
+          <table>
+            <thead>
+              <tr><th scope="col">Challenge</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Robustness</th><td>Performance may decrease under noise, occlusion, or poor lighting</td></tr>
+              <tr><th scope="row">Generalization</th><td>Models may struggle with unfamiliar data or environments</td></tr>
+              <tr><th scope="row">Bias</th><td>Performance may differ across demographic groups</td></tr>
+              <tr><th scope="row">Privacy</th><td>Images, videos, and recordings may contain sensitive personal information</td></tr>
+              <tr><th scope="row">Copyright</th><td>Training data and generated content may raise intellectual property concerns</td></tr>
+              <tr><th scope="row">Misinformation</th><td>Synthetic media can be used to create misleading content</td></tr>
+              <tr><th scope="row">Computational cost</th><td>Complex models may require significant processing resources</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A <a href="#ref-speech">2020 study of five commercial speech recognition systems</a> reported an average word error rate of 35% for Black speakers and 19% for white speakers in its matched sample. This demonstrates how aggregate performance metrics can conceal differences across demographic groups.</p>
+        <figure class="lesson-diagram">
+          <a href="assets/koenecke-figure-1.jpg" aria-label="Open the original word error rate figure at full size">
+            <img class="chapter-diagram-image" src="assets/koenecke-figure-1.jpg" width="677" height="324" loading="lazy" alt="Point chart shows higher average word error rates for Black speakers across all five systems. Dashed lines mark averages of 35 percent and 19 percent for Black and white speakers, respectively.">
+          </a>
+          <figcaption>Average word error rates by speaker group and system. Figure 1 from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/#fig01">Koenecke et al. (PNAS, 2020)</a>, reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="deployment">
+        <h2 id="deployment">Responsible AI Deployment</h2>
+        <p>High benchmark performance does not necessarily guarantee reliable real-world performance. Developers should evaluate models under diverse conditions, balance accuracy with computational efficiency, protect sensitive information, and <a href="#ref-nist">monitor failures after deployment</a>.</p>
+        <p>Effective multimedia AI requires not only strong model performance but also reliability, fairness, and responsible use.</p>
+      </section>
+
+      <section aria-labelledby="related-topics">
+        <h2 id="related-topics">Explore Related Topics</h2>
         <ul>
-          <li><a href="section-3.html">Section 3</a>: segmentation quality changes by class, setting, and data.</li>
-          <li><a href="section-5.html">Section 5</a>: generated content raises evaluation and provenance questions.</li>
+          <li><strong><a href="section-2.html#explanation">Image Classification and Object Detection</a></strong> explains recognition and localization of objects.</li>
+          <li><strong><a href="section-3.html#explanation">Image Segmentation and Visual Understanding</a></strong> explains pixel-level predictions and evaluation.</li>
+          <li><strong><a href="section-4.html#explanation">Speech and Audio Intelligence</a></strong> covers speech recognition and audio processing.</li>
+          <li><strong><a href="section-5.html#applications">Generative AI</a></strong> explains content generation and its technical limitations.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="references">
+        <h2 id="references">Annotated References</h2>
+        <ol class="source-list">
+          <li id="ref-accuracy"><cite><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Classification: Accuracy, Recall, Precision, and Related Metrics</a></cite>. Google for Developers, Machine Learning Crash Course lesson. Explains fundamental classification metrics and the limitations of relying solely on accuracy. Read the class imbalance example to see when other metrics are more informative.</li>
+          <li id="ref-yolo"><cite><a href="https://docs.ultralytics.com/guides/yolo-performance-metrics/">YOLO Performance Metrics: mAP50, mAP50-95, Precision and Recall</a></cite>. Ultralytics technical guide. Defines precision, recall, intersection over union (IoU), and mean average precision (mAP). Compare mAP50 with mAP50–95 to see how stricter overlap requirements affect evaluation.</li>
+          <li id="ref-acdc"><cite><a href="https://openaccess.thecvf.com/content/ICCV2021/html/Sakaridis_ACDC_The_Adverse_Conditions_Dataset_With_Correspondences_for_Semantic_Driving_ICCV_2021_paper.html">ACDC: The Adverse Conditions Dataset With Correspondences for Semantic Driving Scene Understanding</a></cite>. Christos Sakaridis, Dengxin Dai, and Luc Van Gool, ICCV paper (2021). Introduces a driving scene segmentation benchmark. Compare the benchmark results across the four weather and lighting conditions.</li>
+          <li id="ref-speech"><cite><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7149386/">Racial Disparities in Automated Speech Recognition</a></cite>. Allison Koenecke et al., PNAS paper (2020). DOI 10.1073/pnas.1915768117. Reports differences in speech recognition performance across demographic groups. See Figure 1 for the breakdown across systems.</li>
+          <li id="ref-vbench"><cite><a href="https://arxiv.org/abs/2311.17982">VBench: Comprehensive Benchmark Suite for Video Generative Models</a></cite>. Ziqi Huang et al., CVPR paper (2024). Introduces a framework for evaluating generated video across multiple dimensions. Compare how it evaluates subject consistency and motion smoothness.</li>
+          <li id="ref-nist"><cite><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a></cite>. NIST technical report (2024). Discusses privacy, intellectual property, and information integrity. Use its suggested actions to connect these risks to deployment and monitoring practices.</li>
+        </ol>
       </section>
     </article>
   </main>
