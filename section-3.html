@@ -82,11 +82,30 @@
         </div>
         <p class="placeholder">Add cited sources, two applications, reflection, contextual links, and five annotated resources below this draft.</p>
       </section>
+    <section aria-labelledby="Pretrained Model">
+        <h2 id="comparison">Pretrained Model</h2>
+        <div class="table-scroll">
+          <table>
+            <tr><th>Model</th><th>Task</th><th>Process</th></tr>
+            <tr><td>Semantic segmentation</td><td>Semantic</td><td>21 VOC/COCO classes, easy fine-tuning baseline</td></tr>
+            <tr><td>SegFormer (B0–B5)</td><td>Semantic</td><td>ADE20K and Cityscapes checkpoints</td></tr>
+            <tr><td>Mask2Forme</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
+            <tr><td>YOLO26-seg / -sem</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
+            <tr><td>SAM 2</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
+            <tr><th>SAM 3 / 3.1</th><th>Promptable concept segmentation</th><th>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</th></tr>
+            
+          </table>
+
+      
 <section aria-labelledby="References">
         <h2 >References</h2>
         <p> [1] Roboflow, "What Is Image Segmentation?" Nov. 12, 2025. [Online]. Available: https://roboflow.com/blog/image-segmentation. [Accessed: Dec. 4, 2026]..</p>
         <p>[2] A. Kirillov, K. He, R. Girshick, C. Rother, and P. Dollár, "Panoptic Segmentation," in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2019, pp. 9404–9413.</p>
-      </section>
+        <p>[3] PyTorch, “DeepLabV3,” Torchvision Documentation. [Online]. Available: https://docs.pytorch.org/vision/main/models/deeplabv3.html. [Accessed: Dec. 8, 2026].</p>
+        <p>[4] Hugging Face, “SegFormer,” Transformers Documentation. [Online]. Available: https://huggingface.co/docs/transformers/en/model_doc/segformer. [Accessed: Dec. 8, 2026]</p>
+        <p>[5] Ultralytics, “Segment,” Ultralytics Documentation. [Online]. Available: https://docs.ultralytics.com/tasks/segment.</p>
+        <p>[6][6] Meta AI, “SAM 3,” GitHub Repository. [Online].</p>
+</section>
       <section aria-labelledby="chapter-notes">
         <h2 id="chapter-notes">Connect this page</h2>
         <ul>
