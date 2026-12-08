@@ -83,10 +83,10 @@
         <h2 id="comparison">Types Of Segmentation</h2>
         <div class="table-scroll">
           <table>
-            <tr><th>Method</th><th>What each pixel receives</th><th>Example use</th></tr>
-            <tr><td>Semantic </td><td>Each pixel gets one class label</td><td>Land-cover mapping, crop vs. weed coverage, drivable road area, and tissue types in a scan </td></tr>
-            <tr><td>Instance </td><td>Each pixel is assigned to an object mask or background,however the class label and confidence score belong to the entire mask</td><td>Counting fruit on a tree or people in a queue, a robot picking one part from a pile, sizing each defect, and tracking vehicles across video frames </td></tr>
-            <tr><td>Panoptic </td><td>Each pixel gets a class label, and also an instance ID if it is a countable thing</td><td>Autonomous driving, where roads, vehicles and pedestrians must all be segmented lightly. Also robotics and AR, which need full scene coverage and per-object separation keylabs[Fill in]</td></tr>
+            <tr><th>Segmentation Method</th><th>What each pixel receives</th><th>Example use</th></tr>
+            <tr><td>Semantic </td><td>Each pixel gets one class label</td><td>Maps land cover, crop and weed areas, roads, and tissue types.</td></tr>
+            <tr><td>Instance </td><td>Each pixel is assigned to an object mask or background,however the class label and confidence score belong to the entire mask</td><td>Counts fruits or people, helps robots pick objects, measures defects, and tracks vehicles.</td></tr>
+            <tr><td>Panoptic </td><td>Each pixel gets a class label, and also an instance ID if it is a countable thing</td><td>Combines both approaches for autonomous driving, robotics, and AR by identifying all objects and background areas</td></tr>
           </table>
           <p>Panoptic segmentation was formalised by Kirillov and colleagues in 2019 as the union of the two tasks: every pixel gets a class, and countable objects also get an instance id.openaccess.thecvf</p>
         </div>
