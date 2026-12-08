@@ -42,11 +42,11 @@
       <strong>In this article</strong>
       <ul>
         <li><a href="#explanation">What is image segmentation</a></li>
-        <li><a href="#diagram">Why image segmentation/a></li>
+        <li><a href="#explanaion">Why image segmentation/a></li>
         <li><a href="#comparison">Scence to interpretatin</a></li>
-        <li><a href="#chapter-notes">Types of Segmentation</a></li>
-         <li><a href="#comparison">Mask production</a></li>
-        <li><a href="#chapter-notes">Pretrained Models</a></li>
+        <li><a href="#different types">Types of Segmentation</a></li>
+         <li><a href="#pexiel_prediction&mask_producion">Mask production</a></li>
+        <li><a href="#Pretrained_models">Pretrained Models</a></li>
       </ul>
     </aside>
 
@@ -59,9 +59,10 @@
 
       <section aria-labelledby="explanation">
         <h2 id="explanation">What is image segmenation?</h2>
-        <p >Image segmentation draws precise boundaries, giving your model pixel-perfect understanding of what's in your image.[1]Explain semantic and instance segmentation, pixel predictions, masks, and pretrained segmentation models. Clearly distinguish each output type.</p>
+        <p >Image segmentation draws precise boundaries, giving your model pixel-perfect understanding of what's in your image.</p>
       </section>
-<h2 id="explanation">Why image segmentation?</h2>
+      <section aria-labelledby="explanation">
+      <h2 id="explanation">Why image segmentation?</h2>
         <p >Image classification applies a class label to an entire image.Conventional image classification systems are limited in sophistication, as they do not process individual image features separately.</p>
       <p>Object detection combines image classification with object localization, generating rectangular regions, called “bounding boxes”.</p>
       <p></p>Segmentation provides a much more detailed and pixel-level localization of objects. Instead of bounding boxes, it creates masks that outline the exact pixels taken up by each object</p>
@@ -83,9 +84,9 @@
         <div class="table-scroll">
           <table>
             <tr><th>Method</th><th>What each pixel receives</th><th>Example use</th></tr>
-            <tr><td>Semantic segmentation</td><td>Each pixel gets one class label</td><td>Land-cover mapping, crop vs. weed coverage, drivable road area, and tissue types in a scan </td></tr>
-            <tr><td>Instance segmentation</td><td>Each pixel is assigned to an object mask or background,however the class label and confidence score belong to the entire mask</td><td>Counting fruit on a tree or people in a queue, a robot picking one part from a pile, sizing each defect, and tracking vehicles across video frames </td></tr>
-            <tr><td>Panoptic segmentation</td><td>Each pixel gets a class label, and also an instance ID if it is a countable thing</td><td>Autonomous driving, where roads, vehicles and pedestrians must all be segmented lightly. Also robotics and AR, which need full scene coverage and per-object separation keylabs[Fill in]</td></tr>
+            <tr><td>Semantic </td><td>Each pixel gets one class label</td><td>Land-cover mapping, crop vs. weed coverage, drivable road area, and tissue types in a scan </td></tr>
+            <tr><td>Instance </td><td>Each pixel is assigned to an object mask or background,however the class label and confidence score belong to the entire mask</td><td>Counting fruit on a tree or people in a queue, a robot picking one part from a pile, sizing each defect, and tracking vehicles across video frames </td></tr>
+            <tr><td>Panoptic </td><td>Each pixel gets a class label, and also an instance ID if it is a countable thing</td><td>Autonomous driving, where roads, vehicles and pedestrians must all be segmented lightly. Also robotics and AR, which need full scene coverage and per-object separation keylabs[Fill in]</td></tr>
           </table>
           <p>Panoptic segmentation was formalised by Kirillov and colleagues in 2019 as the union of the two tasks: every pixel gets a class, and countable objects also get an instance id.openaccess.thecvf</p>
         </div>
@@ -110,7 +111,7 @@
             <tr><td>Mask2Former[4]</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
             <tr><td>YOLO26-seg / -sem[5]</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
             <tr><td>SAM 2[6]</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
-            <tr><td>SAM 3 / 3.1[6]</td><td>Promptable concept segmentation</th><th>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
+            <tr><td>SAM 3 / 3.1[6]</td><td>Promptable concept segmentation</th><td>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
             </table>
   
       
@@ -123,13 +124,7 @@
         <p>[5] Ultralytics, “Segment,” Ultralytics Documentation.  https://docs.ultralytics.com/tasks/segment.</p>
         <p>[6][6] Meta AI, “SAM 3,” GitHub Repository. [Online].</p>
 </section>
-      <section aria-labelledby="chapter-notes">
-        <h2 id="chapter-notes">Connect this page</h2>
-        <ul>
-          <li><a href="section-2.html">Section 2</a>: detection localizes objects with boxes.</li>
-          <li><a href="section-6.html">Section 6</a>: visual models need task-appropriate evaluation.</li>
-        </ul>
-      </section>
+      
     </article>
   </main>
 
