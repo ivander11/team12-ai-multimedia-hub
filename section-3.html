@@ -75,7 +75,6 @@
             src="assets/Scence%20interpretation.png"
             alt="Scene to interpretation - image segmentation result"
             style="width: 100%; max-width: 650px; height: auto;">
-      <p><small>Scene to interpretation: image segmentation result.</small></p>
     </div>
 </section>
 
@@ -98,7 +97,6 @@
             src="assets/Mask_routes.png"
             style="width: 100%; max-width: 650px; height: auto; display: block;"
         >
-      <p><small>How masks are produced.</small></p>
     </div>
 </section>
     <section aria-labelledby="Pretrained Model">
@@ -106,23 +104,23 @@
         <div class="table-scroll">
           <table>
             <tr><th>Model</th><th>Task</th><th>Process</th></tr>
-            <tr><td>FCN, DeepLabV3 (ResNet-50/101, MobileNetV3)[3]</td><td>Semantic</td><td>21 VOC/COCO classes, easy fine-tuning baseline</td></tr>
-            <tr><td>SegFormer (B0–B5)[4]</td><td>Semantic</td><td>ADE20K and Cityscapes checkpoints</td></tr>
-            <tr><td>Mask2Former[4]</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
-            <tr><td>YOLO26-seg / -sem[5]</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
-            <tr><td>SAM 2[6]</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
-            <tr><td>SAM 3 / 3.1[6]</td><td>Promptable concept segmentation</th><td>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
+            <tr><td>FCN, DeepLabV3 (ResNet-50/101, MobileNetV3)</td><td>Semantic</td><td>21 VOC/COCO classes, easy fine-tuning baseline</td></tr>
+            <tr><td>SegFormer (B0–B5)</td><td>Semantic</td><td>ADE20K and Cityscapes checkpoints</td></tr>
+            <tr><td>Mask2Former</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
+            <tr><td>YOLO26-seg / -sem</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
+            <tr><td>SAM 2</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
+            <tr><td>SAM 3 / 3.1</td><td>Promptable concept segmentation</th><td>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
             </table>
   
       
 <section aria-labelledby="References">
         <h2 >References</h2>
-        <p> [1] Roboflow, "What Is Image Segmentation?" Nov. 12, 2025.  https://roboflow.com/blog/image-segmentation. </p>
-        <p>[2] A. Kirillov, K. He, R. Girshick, C. Rother, and P. Dollár, "Panoptic Segmentation," in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2019, pp. 9404–9413.</p>
-        <p>[3] PyTorch, “DeepLabV3,” Torchvision Documentation  https://docs.pytorch.org/vision/main/models/deeplabv3.html. </p>
-        <p>[4] Hugging Face, “SegFormer,” Transformers Documentation.  https://huggingface.co/docs/transformers/en/model_doc/segformer. </p>
-        <p>[5] Ultralytics, “Segment,” Ultralytics Documentation.  https://docs.ultralytics.com/tasks/segment.</p>
-        <p>[6][6] Meta AI, “SAM 3,” GitHub Repository. [Online].</p>
+        <p> Roboflow, "What Is Image Segmentation?" Nov. 12, 2025.  https://roboflow.com/blog/image-segmentation. </p>
+        <p>A. Kirillov, K. He, R. Girshick, C. Rother, and P. Dollár, "Panoptic Segmentation," in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2019, pp. 9404–9413.</p>
+        <p>PyTorch, “DeepLabV3,” Torchvision Documentation  https://docs.pytorch.org/vision/main/models/deeplabv3.html. </p>
+        <p>Hugging Face, “SegFormer,” Transformers Documentation.  https://huggingface.co/docs/transformers/en/model_doc/segformer. </p>
+        <p>Ultralytics, “Segment,” Ultralytics Documentation.  https://docs.ultralytics.com/tasks/segment.</p>
+        <p> Meta AI, “SAM 3,” GitHub Repository. [Online].</p>
 </section>
       
     </article>
