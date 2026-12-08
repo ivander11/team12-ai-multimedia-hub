@@ -64,9 +64,9 @@
       <p>Object detection combines image classification with object localization, generating rectangular regions, called “bounding boxes”.</p>
       <p></p>Segmentation provides a much more detailed and pixel-level localization of objects. Instead of bounding boxes, it creates masks that outline the exact pixels taken up by each object</p>
       </section>
-      <section aria-labelledby="diagram">
-        <h2 id="diagram">Student-created concept diagram</h2>
-        <div class="diagram">Input scene → semantic class mask / instance masks → visual interpretation<br><small>Replace with your own annotated image or flow diagram.</small></div>
+      <section aria-labelledby="Scence to interpretation">
+        <h2 id="Scence to interpretation">Scence to interpretaion</h2>
+        <div class="Scence to interpretation"><img src="images/Scence to interpretation.jpg" alt="Segmentation result" width="600"><br><small>Replace with your own annotated image or flow diagram.</small></div>
       </section>
 
       <section aria-labelledby="comparison">
@@ -87,23 +87,22 @@
         <div class="table-scroll">
           <table>
             <tr><th>Model</th><th>Task</th><th>Process</th></tr>
-            <tr><td>Semantic segmentation</td><td>Semantic</td><td>21 VOC/COCO classes, easy fine-tuning baseline</td></tr>
-            <tr><td>SegFormer (B0–B5)</td><td>Semantic</td><td>ADE20K and Cityscapes checkpoints</td></tr>
-            <tr><td>Mask2Forme</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
-            <tr><td>YOLO26-seg / -sem</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
-            <tr><td>SAM 2</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
-            <tr><th>SAM 3 / 3.1</th><th>Promptable concept segmentation</th><th>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</th></tr>
-            
-          </table>
+            <tr><td>FCN, DeepLabV3 (ResNet-50/101, MobileNetV3)[3]</td><td>Semantic</td><td>21 VOC/COCO classes, easy fine-tuning baseline</td></tr>
+            <tr><td>SegFormer (B0–B5)[4]</td><td>Semantic</td><td>ADE20K and Cityscapes checkpoints</td></tr>
+            <tr><td>Mask2Former[4]</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
+            <tr><td>YOLO26-seg / -sem[5]</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
+            <tr><td>SAM 2[6]</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
+            <tr><th>SAM 3 / 3.1[6]</th><th>Promptable concept segmentation</th><th>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</th></tr>
+            </table>
 
       
 <section aria-labelledby="References">
         <h2 >References</h2>
-        <p> [1] Roboflow, "What Is Image Segmentation?" Nov. 12, 2025. [Online]. Available: https://roboflow.com/blog/image-segmentation. [Accessed: Dec. 4, 2026]..</p>
+        <p> [1] Roboflow, "What Is Image Segmentation?" Nov. 12, 2025.  https://roboflow.com/blog/image-segmentation. </p>
         <p>[2] A. Kirillov, K. He, R. Girshick, C. Rother, and P. Dollár, "Panoptic Segmentation," in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2019, pp. 9404–9413.</p>
-        <p>[3] PyTorch, “DeepLabV3,” Torchvision Documentation. [Online]. Available: https://docs.pytorch.org/vision/main/models/deeplabv3.html. [Accessed: Dec. 8, 2026].</p>
-        <p>[4] Hugging Face, “SegFormer,” Transformers Documentation. [Online]. Available: https://huggingface.co/docs/transformers/en/model_doc/segformer. [Accessed: Dec. 8, 2026]</p>
-        <p>[5] Ultralytics, “Segment,” Ultralytics Documentation. [Online]. Available: https://docs.ultralytics.com/tasks/segment.</p>
+        <p>[3] PyTorch, “DeepLabV3,” Torchvision Documentation  https://docs.pytorch.org/vision/main/models/deeplabv3.html. </p>
+        <p>[4] Hugging Face, “SegFormer,” Transformers Documentation.  https://huggingface.co/docs/transformers/en/model_doc/segformer. </p>
+        <p>[5] Ultralytics, “Segment,” Ultralytics Documentation.  https://docs.ultralytics.com/tasks/segment.</p>
         <p>[6][6] Meta AI, “SAM 3,” GitHub Repository. [Online].</p>
 </section>
       <section aria-labelledby="chapter-notes">
