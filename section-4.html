@@ -104,6 +104,120 @@
 <i>Multimedia applications</i>: Speech transcription, sound detection, and audio classification.<br>
 <i>Examples</i>: Whisper, YAMNet, and wav2vec 2.0.</p> </p>
         </section>
+      <section>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio AI Processing Pipeline</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263248;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263c65;
+            margin-bottom: 30px;
+        }
+
+        .pipeline {
+            max-width: 650px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step {
+            width: 85%;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .step h2 {
+            margin: 5px 0 8px;
+            font-size: 20px;
+        }
+
+        .step p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            font-size: 30px;
+            color: #718096;
+            margin: 5px;
+        }
+
+        .input { background: #dceaff; }
+        .preprocess { background: #dcf3e2; }
+        .features { background: #fff0d5; }
+        .model { background: #eee3ff; }
+        .prediction { background: #d9f2ef; }
+        .output { background: #ffe2e2; }
+
+        @media (max-width: 500px) {
+            .step {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Audio AI Processing Pipeline</h1>
+
+    <div class="pipeline">
+
+        <div class="step input">
+            <h2>🎙️ 1. Audio Input</h2>
+            <p>Record or upload an audio file.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="step preprocess">
+            <h2>⚙️ 2. Audio Preprocessing</h2>
+            <p>Convert format, reduce noise and normalize audio.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="step features">
+            <h2>📊 3. Feature Extraction</h2>
+            <p>Extract audio features and generate spectrograms.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="step model">
+            <h2>🧠 4. AI Model Processing</h2>
+            <p>Process audio using a pretrained AI model.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="step prediction">
+            <h2>🔍 5. Prediction and Analysis</h2>
+            <p>Recognize speech or classify sounds.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="step output">
+            <h2>📄 6. Output</h2>
+            <p>Display transcription or sound classification results.</p>
+        </div>
+
+    </div>
 
       <section aria-labelledby="diagram">
         <h2 id="diagram">Student-created concept diagram</h2>
