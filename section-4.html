@@ -7,6 +7,20 @@
   <script src="theme.js"></script>
   <script src="chapter-scroll.js" defer></script>
   <link rel="stylesheet" href="style.css?v=chapter-scroll-3">
+  <style>
+    .audio-pipeline > li {
+      padding: .75rem 1rem;
+      margin: .65rem 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: .5rem;
+    }
+
+    .audio-pipeline h3,
+    .audio-pipeline p {
+      margin: 0;
+    }
+  </style>
 </head>
 <body class="chapter-page">
   <div class="chapter-bar">
@@ -40,11 +54,12 @@
 
     <aside class="article-outline" aria-label="In this article">
       <strong>In this article</strong>
-      
       <ul>
-        <li><a href="#explanation">Core explanation</a></li>
-        <li><a href="#diagram">Student-created concept diagram</a></li>
-        <li><a href="#comparison">Comparison or structured summary</a></li>
+        <li><a href="#explanation">Speech and audio intelligence</a></li>
+        <li><a href="#diagram">Audio AI processing pipeline</a></li>
+        <li><a href="#comparison">Speech recognition vs sound classification</a></li>
+        <li><a href="#evaluation">AI fundamentals and evaluation</a></li>
+        <li><a href="#references">References</a></li>
         <li><a href="#chapter-notes">Connect this page</a></li>
       </ul>
     </aside>
@@ -53,357 +68,163 @@
       <header class="section-title">
         <p class="eyebrow">Chapter 4</p>
         <h1 id="chapter-title">Speech &amp; Audio Intelligence</h1>
-        Suna 1123747. 
-        
+        <p>Owner: <strong>Suna · 1123747</strong>.</p>
       </header>
 
-      <section>
-        <h2 id="explanation"> Speech and Audio Intelligence </h2> 
-        <p> Speech and Audio Intelligence is a branch of Artificial Intelligence (AI) that enables computers to recognize, analyze, understand, and classify human speech and other sounds.In multimedia, it is used to convert speech into text, identify speakers, recognize environmental sounds, and analyze audio patterns using AI models. <br> 
-          <h4> Speech recognition</h4>
-              <p> Speech recognition is an AI technology that converts spoken words into written text.<br>
-<i>How it works</i>: AI analyzes audio signals and recognizes spoken words.<br>
-<i>Multimedia applications</i>: Automatic subtitles, voice typing, and lecture transcription.<br>
-<i>AI model</i>: OpenAI Whisper.</p>
-        <figure class="lesson-diagram" id="generation-map">
-          <a href="assets/speechtotext.png" aria-label="Open the foundation model diagram at full size">
-            <img class="chapter-diagram-image" src="assets/speechtotext.png" width="2476" height="1322" loading="lazy" alt="A foundation model learns from training data. At inference, a prompt guides it to generate supported outputs such as text, images, audio, or video.">
+      <section aria-labelledby="explanation">
+        <h2 id="explanation">Speech and Audio Intelligence</h2>
+        <p>Speech and Audio Intelligence is a branch of Artificial Intelligence (AI) that enables computers to recognize, analyze, understand, and classify human speech and other sounds. In multimedia, it is used to convert speech into text, identify speakers, recognize environmental sounds, and analyze audio patterns using AI models.</p>
+        <h3>Speech recognition</h3>
+        <p>Speech recognition is an AI technology that converts spoken words into written text.<br>
+          <i>How it works</i>: AI analyzes audio signals and recognizes spoken words.<br>
+          <i>Multimedia applications</i>: Automatic subtitles, voice typing, and lecture transcription.<br>
+          <i>AI model</i>: OpenAI Whisper.</p>
+        <figure class="lesson-diagram">
+          <a href="assets/speechtotext.png" aria-label="Open the speech-to-text diagram at full size">
+            <img class="chapter-diagram-image" src="assets/speechtotext.png" width="2408" height="421" loading="lazy" alt="Speech-to-text workflow from spoken audio to a written transcription.">
           </a>
           <figcaption><small>Speech to Text</small></figcaption>
         </figure>
-        <h4> Sound classification</h4> 
-           <p> Sound classification is an AI process that identifies and categorizes different sounds, such as music, barking, traffic, and applause.<br>
-<i>How it works</i>: AI analyzes sound patterns and matches them to learned sound categories.<br>
-<i>Multimedia applications</i>: Sound effects detection, environmental sound recognition, and audio organization.<br>
-<i>AI model</i>: YAMNet</p>
-        <figure class="lesson-diagram" id="generation-map">
-          <a href="assets/classification.png" aria-label="Open the foundation model diagram at full size">
-            <img class="chapter-diagram-image" src="assets/classification.png" width="2476" height="1322" loading="lazy" alt="A foundation model learns from training data. At inference, a prompt guides it to generate supported outputs such as text, images, audio, or video.">
+        <h3>Sound classification</h3>
+        <p>Sound classification is an AI process that identifies and categorizes different sounds, such as music, barking, traffic, and applause.<br>
+          <i>How it works</i>: AI analyzes sound patterns and matches them to learned sound categories.<br>
+          <i>Multimedia applications</i>: Sound effects detection, environmental sound recognition, and audio organization.<br>
+          <i>AI model</i>: YAMNet</p>
+        <figure class="lesson-diagram">
+          <a href="assets/classification.png" aria-label="Open the audio classification diagram at full size">
+            <img class="chapter-diagram-image" src="assets/classification.png" width="1945" height="806" loading="lazy" alt="Audio classification workflow from an input sound to predicted sound categories.">
           </a>
           <figcaption><small>Audio Classification</small></figcaption>
         </figure>
-        <h4>Speaker recognition</h4>
-            <p> Speaker recognition uses AI to identify or verify a person based on their voice characteristics.<br>
-<i> How it works</i>: AI analyzes voice features such as pitch, tone, and speaking patterns.<br>
-<i>Multimedia applications</i>: Identifying speakers in interviews, meeting recordings, and voice authentication.<br>
-<i>AI models</i>: ECAPA-TDNN and pyannote.audio.</p> 
-   <h4> Spectrograms</h4> 
-        <p> A spectrogram is a visual representation of sound that shows how audio frequencies change over time.<br>
-<i>How it works</i>: It displays time on the horizontal axis, frequency on the vertical axis, and sound intensity through colours.<br>
-<i>Multimedia applications</i>: Audio editing, music analysis, and speech processing.<br>
-<i>Tool</i>: Librosa (Python library).</p>  
-        <figure class="lesson-diagram" id="generation-map">
-          <a href="assets/Spectrogram.png" aria-label="Open the foundation model diagram at full size">
-            <img class="chapter-diagram-image" src="assets/Spectrogram.png" width="2476" height="1322" loading="lazy" alt="A foundation model learns from training data. At inference, a prompt guides it to generate supported outputs such as text, images, audio, or video.">
+        <h3>Speaker recognition</h3>
+        <p>Speaker recognition uses AI to identify or verify a person based on their voice characteristics.<br>
+          <i>How it works</i>: AI analyzes voice features such as pitch, tone, and speaking patterns.<br>
+          <i>Multimedia applications</i>: Identifying speakers in interviews, meeting recordings, and voice authentication.<br>
+          <i>AI models</i>: ECAPA-TDNN and pyannote.audio.</p>
+        <h3>Spectrograms</h3>
+        <p>A spectrogram is a visual representation of sound that shows how audio frequencies change over time.<br>
+          <i>How it works</i>: It displays time on the horizontal axis, frequency on the vertical axis, and sound intensity through colours.<br>
+          <i>Multimedia applications</i>: Audio editing, music analysis, and speech processing.<br>
+          <i>Tool</i>: Librosa (Python library).</p>
+        <figure class="lesson-diagram">
+          <a href="assets/Spectrogram.png" aria-label="Open the spectrogram at full size">
+            <img class="chapter-diagram-image" src="assets/Spectrogram.png" width="2377" height="819" loading="lazy" alt="Spectrogram showing how the strength of different frequencies changes over time.">
           </a>
           <figcaption><small>Spectrogram</small></figcaption>
         </figure>
-        <h4> Pretrained audio models.</h4>
-            <p>Pretrained audio models are AI models that have already learned from large audio datasets and can be reused for audio recognition tasks.<br>
-<i>How it works</i>: The model uses previously learned audio patterns to recognize new recordings.<br>
-<i>Multimedia applications</i>: Speech transcription, sound detection, and audio classification.<br>
-<i>Examples</i>: Whisper, YAMNet, and wav2vec 2.0.</p> </p>
-        </section>
-      <section>
-    <small>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audio AI Processing Pipeline</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            margin: 0;
-            padding: 30px 15px;
-            color: #263248;
-        }
-
-        h1 {
-            text-align: center;
-            color: #263c65;
-            margin-bottom: 30px;
-        }
-
-        .pipeline {
-            max-width: 650px;
-            margin: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .step {
-            width: 85%;
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
-
-        .step h2 {
-            margin: 5px 0 8px;
-            font-size: 20px;
-        }
-
-        .step p {
-            margin: 0;
-            line-height: 1.5;
-        }
-
-        .arrow {
-            font-size: 30px;
-            color: #718096;
-            margin: 5px;
-        }
-
-        .input { background: #dceaff; }
-        .preprocess { background: #dcf3e2; }
-        .features { background: #fff0d5; }
-        .model { background: #eee3ff; }
-        .prediction { background: #d9f2ef; }
-        .output { background: #ffe2e2; }
-
-        @media (max-width: 500px) {
-            .step {
-                width: 95%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <h1>Audio AI Processing Pipeline</h1>
-
-    <div class="pipeline">
-
-        <div class="step input">
-            <h2>🎙️ 1. Audio Input</h2>
-            <p>Record or upload an audio file.</p>
-        </div>
-
-        <div class="arrow">↓</div>
-
-        <div class="step preprocess">
-            <h2>⚙️ 2. Audio Preprocessing</h2>
-            <p>Convert format, reduce noise and normalize audio.</p>
-        </div>
-
-        <div class="arrow">↓</div>
-
-        <div class="step features">
-            <h2>📊 3. Feature Extraction</h2>
-            <p>Extract audio features and generate spectrograms.</p>
-        </div>
-
-        <div class="arrow">↓</div>
-
-        <div class="step model">
-            <h2>🧠 4. AI Model Processing</h2>
-            <p>Process audio using a pretrained AI model.</p>
-        </div>
-
-        <div class="arrow">↓</div>
-
-        <div class="step prediction">
-            <h2>🔍 5. Prediction and Analysis</h2>
-            <p>Recognize speech or classify sounds.</p>
-        </div>
-
-        <div class="arrow">↓</div>
-
-        <div class="step output">
-            <h2>📄 6. Output</h2>
-            <p>Display transcription or sound classification results.</p>
-        </div>
-
-    </div>
-
-</body>
-</html>
-
+        <h3>Pretrained audio models</h3>
+        <p>Pretrained audio models are AI models that have already learned from large audio datasets and can be reused for audio recognition tasks.<br>
+          <i>How it works</i>: The model uses previously learned audio patterns to recognize new recordings.<br>
+          <i>Multimedia applications</i>: Speech transcription, sound detection, and audio classification.<br>
+          <i>Examples</i>: Whisper, YAMNet, and wav2vec 2.0.</p>
       </section>
 
       <section aria-labelledby="diagram">
-        <h2 id="diagram">Comparison</h2>
-        
+        <h2 id="diagram">Audio AI Processing Pipeline</h2>
+        <ol class="audio-pipeline">
+          <li>
+            <h3>Audio Input</h3>
+            <p>Record or upload an audio file.</p>
+          </li>
+          <li>
+            <h3>Audio Preprocessing</h3>
+            <p>Convert format, reduce noise and normalize audio.</p>
+          </li>
+          <li>
+            <h3>Feature Extraction</h3>
+            <p>Extract audio features and generate spectrograms.</p>
+          </li>
+          <li>
+            <h3>AI Model Processing</h3>
+            <p>Process audio using a pretrained AI model.</p>
+          </li>
+          <li>
+            <h3>Prediction and Analysis</h3>
+            <p>Recognize speech or classify sounds.</p>
+          </li>
+          <li>
+            <h3>Output</h3>
+            <p>Display transcription or sound classification results.</p>
+          </li>
+        </ol>
       </section>
 
       <section aria-labelledby="comparison">
-        
-       <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Speech Recognition vs Sound Classification</title>
+        <h2 id="comparison">Speech Recognition vs Sound Classification</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Comparison</th>
+                <th scope="col">Speech Recognition</th>
+                <th scope="col">Sound Classification</th>
+              </tr>
+            </thead>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            padding: 30px 15px;
-            color: #263248;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        h1 {
-            text-align: center;
-            color: #263c65;
-            margin-bottom: 25px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        }
-
-        th, td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid #e5e9f0;
-            line-height: 1.5;
-        }
-
-        th {
-            background: #354f7d;
-            color: white;
-            font-size: 16px;
-        }
-
-        td:first-child {
-            font-weight: bold;
-            background: #eef2f8;
-            width: 18%;
-        }
-
-        tr:hover td {
-            background-color: #f0f5ff;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .speech {
-            color: #2462a8;
-            font-weight: bold;
-        }
-
-        .sound {
-            color: #218052;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 15px 5px;
-            }
-
-            th, td {
-                padding: 10px 8px;
-                font-size: 11px;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Speech Recognition vs Sound Classification</h1>
-
-    <table>
-        <thead>
-            <tr>
-                <th><b>Comparison</b></th>
-                <th><b>Speech Recognition</b></th>
-                <th><b>Sound Classification</b></th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>Purpose</td>
+            <tbody>
+              <tr>
+                <th scope="row">Purpose</th>
                 <td>Converts spoken words into text.</td>
                 <td>Identifies and categorizes sounds.</td>
-            </tr>
+              </tr>
 
-            <tr>
-                <td>Input</td>
+              <tr>
+                <th scope="row">Input</th>
                 <td>Human speech or conversations.</td>
                 <td>Any type of audio, including speech, music and environmental sounds.</td>
-            </tr>
+              </tr>
 
-            <tr>
-                <td>Main Focus</td>
+              <tr>
+                <th scope="row">Main Focus</th>
                 <td>Understanding spoken language.</td>
                 <td>Recognizing sound patterns and categories.</td>
-            </tr>
+              </tr>
 
-            <tr>
-                <td>Output</td>
+              <tr>
+                <th scope="row">Output</th>
                 <td>Written text or transcription.</td>
                 <td>Sound labels or categories.</td>
-            </tr>
+              </tr>
 
-            <tr>
-                <td>AI Model</td>
-                <td><span class="speech">OpenAI Whisper</span>, wav2vec 2.0.</td>
-                <td><span class="sound">YAMNet</span>, PANNs.</td>
-            </tr>
+              <tr>
+                <th scope="row">AI Model</th>
+                <td>OpenAI Whisper, wav2vec 2.0.</td>
+                <td>YAMNet, PANNs.</td>
+              </tr>
 
-            <tr>
-                <td>Applications</td>
+              <tr>
+                <th scope="row">Applications</th>
                 <td>Voice assistants, subtitles, speech-to-text and transcription.</td>
                 <td>Security monitoring, environmental sound detection and smart devices.</td>
-            </tr>
+              </tr>
 
-            <tr>
-                <td>Example</td>
+              <tr>
+                <th scope="row">Example</th>
                 <td>Recognizes someone saying "Hello, how are you?"</td>
                 <td>Detects dog barking, music, traffic or applause.</td>
-            </tr>
-        </tbody>
-    </table>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-</div>
+      <section aria-labelledby="evaluation">
+        <h2 id="evaluation">AI Fundamentals and Evaluation</h2>
+        <p>AI Fundamentals explains how Artificial Intelligence (AI) works and how machines learn from data to perform tasks. In Speech and Audio Intelligence, AI models such as Whisper and YAMNet are used to recognize spoken words and classify different sounds. These models are trained using audio data to identify patterns and make predictions.</p>
+        <p>AI Evaluation measures how accurately an AI model performs. Common metrics include accuracy, precision, recall, and F1-score for sound classification, while Word Error Rate (WER) is used for speech recognition. These metrics help identify errors and evaluate model performance.</p>
+        <p>Overall, AI Fundamentals and Evaluation help us understand how audio AI models work, measure their reliability, and improve their performance.</p>
+      </section>
 
-</body>
-</html>
-       <h2> AI Fundamentals and Evaluation </h2>
-        <p> AI Fundamentals explains how Artificial Intelligence (AI) works and how machines learn from data to perform tasks. In Speech and Audio Intelligence, AI models such as Whisper and YAMNet are used to recognize spoken words and classify different sounds. These models are trained using audio data to identify patterns and make predictions.
-
-AI Evaluation measures how accurately an AI model performs. Common metrics include accuracy, precision, recall, and F1-score for sound classification, while Word Error Rate (WER) is used for speech recognition. These metrics help identify errors and evaluate model performance.
-
-Overall, AI Fundamentals and Evaluation help us understand how audio AI models work, measure their reliability, and improve their performance.</p>
-        <p><h2> References </h2> <i>1. OpenAI. (2022). Introducing Whisper. https://openai.com/index/whisper<br>
-
-2. OpenAI. (n.d.). Whisper: General-purpose speech recognition model. GitHub. Whisper repository.<br>
-
-3. TensorFlow. (n.d.). Transfer learning with YAMNet for environmental sound classification. TensorFlow tutorial.<br>
-
-4. TensorFlow. (n.d.). Sound classification with YAMNet. TensorFlow Hub tutorial.<br>
-
-5. National Institute of Standards and Technology. (n.d.). Speaker and language recognition. NIST.<br>
-
-6. Librosa Development Team. (n.d.). Visualizing time-frequency content. Librosa documentation</i></p>
+      <section aria-labelledby="references" style="overflow-wrap: anywhere;">
+        <h2 id="references">References</h2>
+        <ol class="source-list">
+          <li>OpenAI. (2022). Introducing Whisper. https://openai.com/index/whisper</li>
+          <li>OpenAI. (n.d.). Whisper: General-purpose speech recognition model. GitHub. Whisper repository.</li>
+          <li>TensorFlow. (n.d.). Transfer learning with YAMNet for environmental sound classification. TensorFlow tutorial.</li>
+          <li>TensorFlow. (n.d.). Sound classification with YAMNet. TensorFlow Hub tutorial.</li>
+          <li>National Institute of Standards and Technology. (n.d.). Speaker and language recognition. NIST.</li>
+          <li>Librosa Development Team. (n.d.). Visualizing time-frequency content. Librosa documentation</li>
+        </ol>
       </section>
 
       <section aria-labelledby="chapter-notes">

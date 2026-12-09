@@ -42,11 +42,11 @@
       <strong>In this article</strong>
       <ul>
         <li><a href="#explanation">What is image segmentation</a></li>
-        <li><a href="#explanaion">Why image segmentation/a></li>
-        <li><a href="#comparison">Scence to interpretatin</a></li>
-        <li><a href="#different types">Types of Segmentation</a></li>
-         <li><a href="#pexiel_prediction&mask_producion">Mask production</a></li>
-        <li><a href="#Pretrained_models">Pretrained Models</a></li>
+        <li><a href="#why-segmentation">Why image segmentation?</a></li>
+        <li><a href="#scene-interpretation">Scene to Interpretation</a></li>
+        <li><a href="#comparison">Types of Segmentation</a></li>
+        <li><a href="#mask-production">Mask Production</a></li>
+        <li><a href="#pretrained-models">Pretrained Models</a></li>
       </ul>
     </aside>
 
@@ -58,14 +58,14 @@
       </header>
 
       <section aria-labelledby="explanation">
-        <h2 id="explanation">What is image segmenation?</h2>
+        <h2 id="explanation">What is image segmentation?</h2>
         <p >Image segmentation draws precise boundaries, giving your model pixel-perfect understanding of what's in your image.</p>
       </section>
-      <section aria-labelledby="explanation">
-      <h2 id="explanation">Why image segmentation?</h2>
+      <section aria-labelledby="why-segmentation">
+        <h2 id="why-segmentation">Why image segmentation?</h2>
         <p >Image classification applies a class label to an entire image.Conventional image classification systems are limited in sophistication, as they do not process individual image features separately.</p>
       <p>Object detection combines image classification with object localization, generating rectangular regions, called “bounding boxes”.</p>
-      <p></p>Segmentation provides a much more detailed and pixel-level localization of objects. Instead of bounding boxes, it creates masks that outline the exact pixels taken up by each object</p>
+      <p>Segmentation provides a much more detailed and pixel-level localization of objects. Instead of bounding boxes, it creates masks that outline the exact pixels taken up by each object</p>
       </section>
       
 <section aria-labelledby="scene-interpretation">
@@ -95,12 +95,13 @@
     <div class="mask-production">
       <img
             src="assets/Mask_routes.png"
+            alt="Diagram of routes from pixel predictions to segmentation masks"
             style="width: 100%; max-width: 650px; height: auto; display: block;"
         >
     </div>
 </section>
-    <section aria-labelledby="Pretrained Model">
-        <h2 id="comparison">Pretrained Model</h2>
+    <section aria-labelledby="pretrained-models">
+        <h2 id="pretrained-models">Pretrained Model</h2>
         <div class="table-scroll">
           <table>
             <tr><th>Model</th><th>Task</th><th>Process</th></tr>
@@ -109,10 +110,12 @@
             <tr><td>Mask2Former</td><td>Semantic, instance, panoptic</td><td>One checkpoint family, three tasks</td></tr>
             <tr><td>YOLO26-seg / -sem</td><td>Instance / semantic</td><td>Real-time; x-seg reaches 47.0 mask mAP50-95 on COCO</td></tr>
             <tr><td>SAM 2</td><td>Promptable, image + video</td><td>Click, box or mask prompt; streaming memory tracks objects across frames</td></tr>
-            <tr><td>SAM 3 / 3.1</td><td>Promptable concept segmentation</th><td>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
+            <tr><td>SAM 3 / 3.1</td><td>Promptable concept segmentation</td><td>Text noun phrases or exemplars; segments every instance of a concept, with the SA-Co benchmark</td></tr>
             </table>
-  <section aria-labelledby="Real life application">
-     <h2 >Real life Applicaion</h2>
+        </div>
+      </section>
+  <section aria-labelledby="applications">
+     <h2 id="applications">Real-life Applications</h2>
     <p>Medical imaging</p>
         <p>Outlines organs, tumors and lesions in CT and MRI scans so doctors can measure volume and plan surgery or radiotherapy.It also supports brain segmentation and disease diagnosis </p>
      <p>Video, AR and sports</p>
@@ -121,8 +124,8 @@
         <p>Separates crops from weeds, estimates yield, and locates diseased plants for targeted treatment </p>
       </section>
       
-<section aria-labelledby="References">
-        <h2 >References</h2>
+<section aria-labelledby="references" style="overflow-wrap: anywhere;">
+        <h2 id="references">References</h2>
         <p> Roboflow, "What Is Image Segmentation?" Nov. 12, 2025.  https://roboflow.com/blog/image-segmentation. </p>
         <p>A. Kirillov, K. He, R. Girshick, C. Rother, and P. Dollár, "Panoptic Segmentation," in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2019, pp. 9404–9413.</p>
         <p>PyTorch, “DeepLabV3,” Torchvision Documentation  https://docs.pytorch.org/vision/main/models/deeplabv3.html. </p>
