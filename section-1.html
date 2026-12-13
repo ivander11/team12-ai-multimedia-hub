@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,13 +9,16 @@
   <script src="chapter-scroll.js" defer></script>
   <link rel="stylesheet" href="style.css?v=chapter-scroll-3">
 </head>
+
 <body class="chapter-page">
   <div class="chapter-bar">
     <header class="site-header">
       <div class="shell brand">
         <div>
           <p class="eyebrow">Introduction to Multimedia Communications</p>
-          <p class="brand-name"><a href="index.html">Team 12 Learning Hub</a></p>
+          <p class="brand-name">
+            <a href="index.html">Team 12 Learning Hub</a>
+          </p>
         </div>
         <nav aria-label="Main navigation">
           <a href="index.html">Home</a>
@@ -26,10 +30,15 @@
   </div>
 
   <main class="shell docs-layout">
+
     <aside class="chapter-rail" aria-label="Chapters">
       <strong>Chapters</strong>
       <ol>
-        <li><a href="section-1.html" aria-current="page">Multimedia AI fundamentals</a></li>
+        <li>
+          <a href="section-1.html" aria-current="page">
+            Multimedia AI fundamentals
+          </a>
+        </li>
         <li><a href="section-2.html">Classification and detection</a></li>
         <li><a href="section-3.html">Image segmentation</a></li>
         <li><a href="section-4.html">Speech and audio</a></li>
@@ -44,55 +53,477 @@
         <li><a href="#explanation">Core explanation</a></li>
         <li><a href="#diagram">Student-created concept diagram</a></li>
         <li><a href="#comparison">Comparison or structured summary</a></li>
-        <li><a href="#chapter-notes">Owner checklist</a></li>
+        <li><a href="#applications">Real-world applications</a></li>
+        <li><a href="#resources">Annotated resources</a></li>
+        <li><a href="#reflection">Personal reflection</a></li>
+        <li><a href="#chapter-notes">AI and source-use statement</a></li>
       </ul>
     </aside>
 
     <article class="doc-article" tabindex="0" aria-labelledby="chapter-title">
+
       <header class="section-title">
-        <p class="eyebrow">Chapter 1</p>
+        <p class="eyebrow">Chapter 1 · Multimedia AI Fundamentals</p>
         <h1 id="chapter-title">Fundamentals of Multimedia AI</h1>
-        <p><strong>[Name · Student ID]</strong>. Explain the learning pipeline that supports the recognition, audio, and generation chapters.</p>
+        <p>
+          <strong>Constantine · Student ID: 1133703</strong>
+        </p>
+        <p>
+          Understanding how artificial intelligence learns from multimedia
+          data and uses trained models to recognize, analyze, and generate
+          digital content.
+        </p>
       </header>
+
+      <!-- CORE EXPLANATION -->
 
       <section aria-labelledby="explanation">
         <h2 id="explanation">Core explanation</h2>
-        <p class="placeholder">Write a concise explanation of datasets, supervised learning, training versus inference, deep learning, and pretrained models. Use your own words and cite factual claims.</p>
+
+        <p>
+          Multimedia Artificial Intelligence (AI) combines machine learning
+          and digital media processing to understand information from images,
+          videos, audio, and other forms of data. Instead of programming
+          every possible situation manually, developers train models to
+          recognize patterns using examples. The quality and diversity of
+          these examples are important because a model learns from the
+          information provided in its dataset [1].
+        </p>
+
+        <p>
+          A dataset is a collection of examples used to develop and evaluate
+          an AI model. For example, an image dataset may contain thousands
+          of pictures labeled as cats, dogs, or other objects. In supervised
+          learning, the model receives both the input data and its correct
+          labels. It compares its predictions with the correct answers and
+          adjusts its internal parameters to reduce errors during training.
+          The data is commonly divided into training, validation, and test
+          sets to support learning, model selection, and final evaluation [1].
+        </p>
+
+        <p>
+          Training and inference are two different stages. Training is the
+          process of learning patterns from examples by updating model
+          parameters. Inference happens after training, when the completed
+          model receives new data and produces a prediction or result.
+          For example, a trained model can analyze a photograph and predict
+          which objects appear in it without learning from that photograph
+          again.
+        </p>
+
+        <p>
+          Deep learning is a branch of machine learning that uses neural
+          networks with multiple layers. These layers learn increasingly
+          complex features from data. In image recognition, early layers may
+          identify edges and textures, while deeper layers can recognize
+          shapes and objects. Deep learning is especially useful for
+          multimedia because images, audio, and video contain complex
+          patterns that are difficult to describe using simple rules [2].
+        </p>
+
+        <p>
+          Another important concept is a pretrained model. A pretrained
+          model has already learned useful features from a large dataset.
+          Instead of training an entirely new model, developers can reuse
+          its learned knowledge and fine-tune it for a specific task.
+          This approach is called transfer learning. It can reduce training
+          time and the amount of data required, making it practical for
+          projects with limited resources [3].
+        </p>
+
+        <p>
+          These concepts form the foundation of multimedia AI. They explain
+          how systems learn from data, recognize new information, and support
+          more advanced applications such as object detection, speech
+          recognition, image segmentation, and generative AI.
+        </p>
       </section>
+
+      <!-- ORIGINAL CONCEPT DIAGRAM -->
 
       <section aria-labelledby="diagram">
         <h2 id="diagram">Student-created concept diagram</h2>
-        <div class="diagram">Dataset → training process → trained model → inference on a new image, audio clip, or video<br><small>Replace with your own labelled diagram and give image/material credits where needed.</small></div>
+
+        <p>
+          The following diagram illustrates the basic multimedia AI
+          development pipeline, from collecting data to using a trained
+          model in real-world applications.
+        </p>
+
+        <div class="diagram" role="img"
+             aria-label="Multimedia AI pipeline showing dataset,
+             preprocessing, training, trained model, inference,
+             and output">
+
+          <div style="display:flex;flex-direction:column;
+                      align-items:center;gap:10px;padding:12px 0;">
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>1. Multimedia Dataset</strong>
+              <p>Images · Audio · Video</p>
+            </div>
+
+            <div>↓</div>
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>2. Data Preprocessing</strong>
+              <p>Cleaning · Labeling · Resizing</p>
+            </div>
+
+            <div>↓</div>
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>3. Model Training</strong>
+              <p>Learning patterns and adjusting parameters</p>
+            </div>
+
+            <div>↓</div>
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>4. Trained AI Model</strong>
+              <p>Learned features and parameters</p>
+            </div>
+
+            <div>↓</div>
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>5. Inference</strong>
+              <p>Analyzing new images, audio, or video</p>
+            </div>
+
+            <div>↓</div>
+
+            <div style="border:2px solid currentColor;border-radius:10px;
+                        padding:14px;width:85%;text-align:center;">
+              <strong>6. AI Output</strong>
+              <p>Classification · Detection · Recognition · Generation</p>
+            </div>
+
+          </div>
+
+          <p>
+            <small>
+              Original student-created diagram by Constantine (1133703).
+              Concept based on Google Machine Learning Crash Course [1].
+            </small>
+          </p>
+        </div>
       </section>
+
+      <!-- COMPARISON -->
 
       <section aria-labelledby="comparison">
         <h2 id="comparison">Comparison or structured summary</h2>
+
+        <p>
+          Training and inference are connected but serve different
+          purposes in a machine learning system. Understanding their
+          differences helps explain how multimedia AI works in practice.
+        </p>
+
         <div class="table-scroll">
           <table>
-            <tr><th>Concept</th><th>Meaning</th><th>Why it matters for multimedia</th></tr>
-            <tr><td>Training</td><td>[Fill in]</td><td>[Fill in]</td></tr>
-            <tr><td>Inference</td><td>[Fill in]</td><td>[Fill in]</td></tr>
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Meaning</th>
+                <th>Why it matters for multimedia</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td><strong>Dataset</strong></td>
+                <td>
+                  A collection of examples used for learning and evaluation.
+                </td>
+                <td>
+                  Provides images, audio, and videos for developing AI models.
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Training</strong></td>
+                <td>
+                  Learning patterns by adjusting model parameters using data.
+                </td>
+                <td>
+                  Allows models to learn how to recognize objects,
+                  sounds, and other patterns.
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Inference</strong></td>
+                <td>
+                  Using a trained model to process new input and produce
+                  predictions.
+                </td>
+                <td>
+                  Makes real-time image recognition, audio analysis,
+                  and video understanding possible.
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Deep Learning</strong></td>
+                <td>
+                  Machine learning using neural networks with multiple layers.
+                </td>
+                <td>
+                  Learns complex features from multimedia information.
+                </td>
+              </tr>
+
+              <tr>
+                <td><strong>Pretrained Model</strong></td>
+                <td>
+                  A model that has already learned from an existing dataset.
+                </td>
+                <td>
+                  Can be adapted to new multimedia tasks through
+                  transfer learning.
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
-        <p class="placeholder">Add source(s) supporting this table.</p>
+
+        <p>
+          Sources: Google Machine Learning Crash Course [1],
+          Stanford CS231n [2], and TensorFlow tutorials [3].
+        </p>
       </section>
 
-      <section aria-labelledby="chapter-notes">
-        <h2 id="chapter-notes">Owner checklist</h2>
-        <ul class="checklist">
-          <li>400–600 words total</li>
-          <li>Five annotated resources</li>
-          <li>Two cited applications</li>
-          <li>Two contextual links</li>
-          <li>100–150 word reflection</li>
-          <li>AI and source-use statement</li>
+      <!-- APPLICATIONS -->
+
+      <section aria-labelledby="applications">
+        <h2 id="applications">Real-world applications</h2>
+
+        <h3>1. Image recognition and object detection</h3>
+
+        <p>
+          Image recognition allows computers to identify objects and
+          categories in photographs. For example, a smartphone application
+          can recognize animals, identify products, or organize photographs
+          based on their contents. Object detection goes further by locating
+          individual objects within an image. Deep learning and pretrained
+          computer vision models make these applications possible [2][3].
+        </p>
+
+        <p>
+          This technology is also useful in autonomous systems, security
+          monitoring, and medical image analysis, where recognizing visual
+          patterns can help people interpret large amounts of information.
+        </p>
+
+        <h3>2. Speech and audio recognition</h3>
+
+        <p>
+          Multimedia AI can also analyze audio signals and recognize
+          information from speech. For example, voice assistants use
+          speech recognition to convert spoken words into text and
+          understand user commands. Audio classification can also identify
+          sounds such as music, environmental noise, and human speech.
+          These applications use machine learning models trained on
+          audio examples [4].
+        </p>
+
+        <p>
+          These applications demonstrate that the same fundamental
+          machine learning pipeline can support different multimedia
+          formats, not just images.
+        </p>
+      </section>
+
+      <!-- ANNOTATED RESOURCES -->
+
+      <section aria-labelledby="resources">
+        <h2 id="resources">Annotated learning resources</h2>
+
+        <p>
+          The following five resources provide reliable explanations,
+          technical foundations, and practical examples for understanding
+          multimedia AI.
+        </p>
+
+        <ol>
+          <li>
+            <strong>Google for Developers – Machine Learning Crash Course</strong>
+            <p>
+              <a href="https://developers.google.com/machine-learning/crash-course"
+                 target="_blank" rel="noopener noreferrer">
+                Visit Google ML Crash Course
+              </a>
+            </p>
+            <p>
+              This resource introduces datasets, supervised learning,
+              model training, neural networks, and machine learning
+              evaluation. It is useful for understanding the basic
+              learning pipeline.
+            </p>
+          </li>
+
+          <li>
+            <strong>Stanford University – CS231n: Deep Learning for Computer Vision</strong>
+            <p>
+              <a href="https://cs231n.stanford.edu/"
+                 target="_blank" rel="noopener noreferrer">
+                Visit Stanford CS231n
+              </a>
+            </p>
+            <p>
+              Stanford's course explains neural networks, convolutional
+              neural networks, image recognition, and computer vision.
+              It provides a deeper understanding of how AI processes
+              visual information.
+            </p>
+          </li>
+
+          <li>
+            <strong>TensorFlow – Tutorials</strong>
+            <p>
+              <a href="https://www.tensorflow.org/tutorials"
+                 target="_blank" rel="noopener noreferrer">
+                Visit TensorFlow Tutorials
+              </a>
+            </p>
+            <p>
+              This official technical resource provides practical
+              examples of building, training, and testing machine
+              learning models. It is useful for connecting theory
+              with actual implementation.
+            </p>
+          </li>
+
+          <li>
+            <strong>MIT – Introduction to Deep Learning</strong>
+            <p>
+              <a href="https://introtodeeplearning.com/"
+                 target="_blank" rel="noopener noreferrer">
+                Visit MIT Introduction to Deep Learning
+              </a>
+            </p>
+            <p>
+              This educational resource covers deep learning concepts,
+              neural networks, and practical applications. It helps
+              explain how deep learning supports modern AI systems.
+            </p>
+          </li>
+
+          <li>
+            <strong>DeepLearning.AI – Machine Learning Specialization</strong>
+            <p>
+              <a href="https://www.deeplearning.ai/specializations/machine-learning/"
+                 target="_blank" rel="noopener noreferrer">
+                Visit Machine Learning Specialization
+              </a>
+            </p>
+            <p>
+              This specialization covers supervised learning,
+              neural networks, model development, and other
+              fundamental machine learning techniques. It is a useful
+              learning path for students who want to study AI further.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- CONTEXTUAL LINKS -->
+
+      <section aria-labelledby="contextual-links">
+        <h2 id="contextual-links">Related chapters</h2>
+
+        <p>
+          The fundamentals introduced in this chapter connect directly
+          to the other topics in our multimedia AI learning hub.
+        </p>
+
+        <ul>
+          <li>
+            <a href="section-2.html">
+              Classification and Detection
+            </a>
+            – Explores how trained models identify and locate
+            objects in multimedia data.
+          </li>
+
+          <li>
+            <a href="section-4.html">
+              Speech and Audio
+            </a>
+            – Explains how AI processes sound and recognizes spoken
+            language using machine learning.
+          </li>
         </ul>
       </section>
+
+      <!-- PERSONAL REFLECTION -->
+
+      <section aria-labelledby="reflection">
+        <h2 id="reflection">Personal reflection</h2>
+
+        <p>
+          Before learning about multimedia AI, I mainly thought that
+          artificial intelligence was simply a technology that could
+          recognize images or answer questions. After studying these
+          fundamentals, I understand that there is a whole process
+          behind these results. Data collection, preprocessing,
+          training, and inference are all important parts of building
+          an AI system. I also find pretrained models interesting
+          because developers can reuse existing knowledge instead
+          of always starting from zero. This makes AI development
+          more practical and efficient. I want to understand more
+          about how these models actually work, especially how
+          computers recognize objects and understand human speech.
+          I believe these fundamentals will help me follow the
+          remaining chapters and better understand real-world
+          multimedia AI applications.
+        </p>
+      </section>
+
+      <!-- AI AND SOURCE USE -->
+
+      <section aria-labelledby="chapter-notes">
+        <h2 id="chapter-notes">AI and source-use statement</h2>
+
+        <p>
+          AI tools were used to assist with organizing the content,
+          improving explanations, and checking the structure of this
+          chapter. The listed external resources provide supporting
+          information for the technical concepts discussed.
+          The concept diagram was created specifically for this
+          section. The student is responsible for reviewing the
+          information, verifying the references, and understanding
+          the material presented.
+        </p>
+
+        <p>
+          <strong>Author:</strong> Constantine
+          <br>
+          <strong>Student ID:</strong> 1133703
+          <br>
+          <strong>Course:</strong> Introduction to Multimedia Communications
+          <br>
+          <strong>Team:</strong> 12
+        </p>
+      </section>
+
     </article>
   </main>
 
   <div class="chapter-bar">
-    <footer><div class="shell">Team 12 · Artificial Intelligence for Multimedia</div></footer>
+    <footer>
+      <div class="shell">
+        Team 12 · Artificial Intelligence for Multimedia
+      </div>
+    </footer>
   </div>
+
 </body>
 </html>
